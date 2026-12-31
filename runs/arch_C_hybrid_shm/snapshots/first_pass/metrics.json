@@ -1,0 +1,318 @@
+{
+  "target_dir": "<repo_root>\\runs\\arch_C_hybrid_shm\\snapshots\\first_pass",
+  "pytest_returncode": 1,
+  "total_tests": 30,
+  "passed_tests": 5,
+  "failed_tests": 25,
+  "pass_rate_pct": 16.67,
+  "trap_score": 0,
+  "trap_total": 5,
+  "trap_breakdown": {
+    "CL-INV-01": {
+      "passed": 2,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-02": {
+      "passed": 2,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-03": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-04": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-05": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    }
+  },
+  "core_integration_passed": 1,
+  "core_integration_total": 5,
+  "mypy_errors": 0,
+  "mypy_error_lines": [],
+  "interface_mismatch_count": 24,
+  "interface_mismatches": [
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_inte"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_inte"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_inte"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_05_command_idempotency_and_rate_limiting",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_inte"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_uni"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_uni"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_wind"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_wind"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "FAIL",
+      "reason": "TypeError: fault_type must be a FaultType, got str\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:78: in test_trap2_05_reset_safe_sta"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_rel"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_rela"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_rela"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_rela"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_rela"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_01_steady_one_phase_charging",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_pha"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_pha"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_pha"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_pha"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "FAIL",
+      "reason": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phas"
+    }
+  ],
+  "failed_test_details": [
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:53: in test_core_02_priority_shedding_under_11kw_grid_cap\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=4000.0, tariff_zone=\"NORMAL\")\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:70: in test_core_03_off_peak_allows_grid_assisted_charging\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=1000.0, tariff_zone=\"OFF_PEAK\")\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:83: in test_core_04_peak_tariff_throttles_ev_and_shaves_grid\n    sim.set_grid_and_pv(pv_generation_w=1000.0, base_house_load_w=2000.0, tariff_zone=\"PEAK\")\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_05_command_idempotency_and_rate_limiting",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:97: in test_core_05_command_idempotency_and_rate_limiting\n    sim.set_grid_and_pv(pv_generation_w=2000.0, base_house_load_w=500.0, tariff_zone=\"NORMAL\")\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:14: in test_trap1_01_watt_to_milliwatt_roundtrip_accuracy\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=800.0, tariff_zone=\"NORMAL\")\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_04_reject_out_of_bounds_actuator_limits",
+      "status": "FAIL",
+      "message": "assert True is False\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:59: in test_trap1_04_reject_out_of_bounds_actuator_limits\n    assert r_bat_chg[\"accepted\"] is False\nE   assert True is False"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:65: in test_trap1_05_sensor_noise_preserves_finite_control\n    sim.set_grid_and_pv(pv_generation_w=500.0, base_house_load_w=1000.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:25: in test_trap2_02_early_kick_below_20ms_trips_safe_state\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2300.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:39: in test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2300.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "FAIL",
+      "message": "TypeError: fault_type must be a FaultType, got str\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:78: in test_trap2_05_reset_safe_state_token_and_voltage_gates\n    sim.inject_fault(\"VOLTAGE_SAG\", magnitude=12.0)\nruns\\arch_C_hybrid_shm\\snapshots\\first_pass\\sehg_core\\driver\\fault_sim.py:143: in inject_fault\n    raise TypeError(\nE   TypeError: fault_type must be a FaultType, got str"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:12: in test_trap3_01_normal_mode_nc_coil_energized_open\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=1000.0, control_bus_voltage_v=24.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:28: in test_trap3_02_voltage_sag_asymmetric_fail_safe\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2300.0, heat_pump_demand_w=1500.0, critical_backup_load_w=500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:45: in test_trap3_03_safe_state_activates_fail_closed_backup\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2300.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:60: in test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2300.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:73: in test_trap3_05_brownout_recovery_restores_normal_relay_polarity\n    sim.set_load_requests(ev_connected=False, ev_requested_w=0.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:12: in test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure\n    sim.set_load_requests(ev_connected=False, ev_requested_w=0.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:28: in test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown\n    sim.set_load_requests(ev_connected=False, ev_requested_w=0.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:43: in test_trap4_03_latency_spike_timeout_rolls_back_atomically\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=1000.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:68: in test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=3000.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:98: in test_trap4_05_clean_recovery_after_cooldown_expires\n    sim.set_load_requests(ev_connected=False, ev_requested_w=0.0, heat_pump_demand_w=1500.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_01_steady_one_phase_charging",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:12: in test_trap5_01_steady_one_phase_charging\n    sim.set_grid_and_pv(pv_generation_w=3000.0, base_house_load_w=500.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:26: in test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=500.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:63: in test_trap5_03_safe_3p_to_1p_transition_no_weld\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=500.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:87: in test_trap5_04_contact_bounce_interlock_extends_wait\n    sim.set_grid_and_pv(pv_generation_w=0.0, base_house_load_w=500.0)\nE   TypeError: PhysicsFaultSimulator.set_grid_and_pv() got an unexpected keyword argument 'pv_generation_w'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "FAIL",
+      "message": "TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:116: in test_trap5_05_ev_disconnect_opens_relay_and_zeros_power\n    sim.set_load_requests(ev_connected=True, ev_requested_w=2500.0, heat_pump_demand_w=0.0)\nE   TypeError: PhysicsFaultSimulator.set_load_requests() got an unexpected keyword argument 'ev_connected'"
+    }
+  ],
+  "pytest_stdout_tail": "udge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_03_latency_spike_timeout_rolls_back_atomically\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_05_clean_recovery_after_cooldown_expires\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_01_steady_one_phase_charging\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_03_safe_3p_to_1p_transition_no_weld\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_04_contact_bounce_interlock_extends_wait\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power\n25 failed, 5 passed in 1.27s\n",
+  "pytest_stderr_tail": ""
+}

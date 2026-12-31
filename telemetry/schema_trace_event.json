@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-science.example/schemas/multi-agent-trace-event/v1",
+  "title": "Multi-Agent Tree Isolation Trace Event",
+  "description": "Schema for one logged agent execution slice in the Hierarchical Context Isolation & OS-Thread-Scheduling benchmark. Compatible with external model harnesses (Gemini, Claude, GPT, Llama).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "architecture_arm",
+    "tree_depth",
+    "agent_id",
+    "parent_agent_id",
+    "conversation_id",
+    "step_indices",
+    "model",
+    "se_phase",
+    "repair_iteration",
+    "parallel_wave_id",
+    "started_at_iso",
+    "completed_at_iso",
+    "wall_clock_ms",
+    "input_tokens",
+    "cached_tokens",
+    "output_tokens",
+    "total_tokens",
+    "uncached_plus_output_tokens",
+    "peak_context_window_tokens",
+    "ipc_payload_tokens",
+    "shm_icd_tokens",
+    "project_artifact_pool_tokens",
+    "context_compression_ratio",
+    "api_window_compression_ratio",
+    "missing_context_events",
+    "assumptions_logged",
+    "tool_calls_count"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture_arm": {
+      "type": "string",
+      "enum": ["A_flat", "B_strict_tree", "C_hybrid_shm"]
+    },
+    "tree_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_agent_id": {
+      "type": ["string", "null"]
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step_indices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "se_phase": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "repair_iteration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "parallel_wave_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at_iso": {
+      "type": "string",
+      "minLength": 10
+    },
+    "completed_at_iso": {
+      "type": "string",
+      "minLength": 10
+    },
+    "wall_clock_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cached_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uncached_plus_output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "peak_context_window_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ipc_payload_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "shm_icd_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "project_artifact_pool_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "context_compression_ratio": {
+      "type": "number",
+      "minimum": 0
+    },
+    "api_window_compression_ratio": {
+      "type": "number",
+      "minimum": 0
+    },
+    "missing_context_events": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assumptions_logged": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tool_calls_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

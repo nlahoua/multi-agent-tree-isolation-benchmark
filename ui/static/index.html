@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEHG-Core · Multi-Agent Context Isolation &amp; HIL Runtime Observatory</title>
+  <link rel="stylesheet" href="./static/styles.css?v=2" />
+</head>
+<body>
+  <!-- Persistent Top Instrument Bar -->
+  <header class="instrument-bar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SC</div>
+      <div>
+        <h1>SEHG-Core Runtime &amp; Telemetry Observatory</h1>
+        <p class="subtitle">Hierarchical Context Isolation &amp; OS-Thread-Scheduling · Python 3.12+ Stdlib HIL Workbench</p>
+      </div>
+    </div>
+
+    <div class="kernel-controls">
+      <label class="ctrl-label" for="arm-select">Active Kernel</label>
+      <select id="arm-select" class="arm-select">
+        <option value="C_hybrid_shm" selected>Arm C · Hybrid OS-Tree + PROT_READ ICD</option>
+        <option value="A_flat">Arm A · Flat Monolith (d=0)</option>
+        <option value="B_strict_tree">Arm B · Strict Tree (Fracture Demo)</option>
+        <option value="A_vs_C">Lockstep Diff · Arm A ∥ Arm C</option>
+      </select>
+
+      <div class="clock-readout" title="Simulated deterministic hardware clock">
+        <span class="meta-k">t</span>
+        <span id="clock-ms" class="mono-num">0 ms</span>
+      </div>
+
+      <button id="btn-step" class="btn btn-primary" type="button">Step +35 ms</button>
+      <button id="btn-play" class="btn btn-outline" type="button">▶ Auto</button>
+      <button id="btn-reset" class="btn btn-outline" type="button">Reset</button>
+    </div>
+
+    <div class="integrity-pills">
+      <span id="pill-prereg" class="pill pill-neutral">Pre-Reg SHA-256 …</span>
+      <span id="pill-icd" class="pill pill-neutral">Frozen ICD …</span>
+      <span id="pill-traces" class="pill pill-neutral">Traces …</span>
+      <span id="pill-runtime-mode" class="pill pill-ok">Live Python Subprocess</span>
+    </div>
+  </header>
+
+  <!-- Primary Navigation Tabs -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="runtime" role="tab" aria-selected="true">
+      1 · Live HIL Runtime &amp; 3-Layer Synoptic
+    </button>
+    <button class="tab-btn" data-tab="judge" role="tab" aria-selected="false">
+      2 · Live Golden-Master Verification (30 Tests + mypy)
+    </button>
+    <button class="tab-btn" data-tab="telemetry" role="tab" aria-selected="false">
+      3 · Empirical Telemetry &amp; OS-Scheduling (H1–H3)
+    </button>
+    <button class="tab-btn" data-tab="audit" role="tab" aria-selected="false">
+      4 · Contract Thrashing &amp; Cryptographic Audit
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- ==================== TAB 1: LIVE HIL RUNTIME ==================== -->
+    <section id="tab-runtime" class="tab-panel active">
+      <!-- Differential Equivalence Strip (shown in A_vs_C mode) -->
+      <div id="diff-strip" class="banner banner-diff hidden">
+        <div class="banner-title">
+          <strong>Lockstep Differential Verification (Arm A ∥ Arm C)</strong>
+          <span id="diff-badge" class="badge badge-pass">EQUIVALENT</span>
+        </div>
+        <div class="diff-metrics">
+          <div><span class="meta-k">max |ΔP|</span> <span id="diff-max-p" class="mono-num">0.00 W</span></div>
+          <div><span class="meta-k">ΔP<sub>grid</sub></span> <span id="diff-grid" class="mono-num">0.00 W</span></div>
+          <div><span class="meta-k">ΔP<sub>wb</sub></span> <span id="diff-wb" class="mono-num">0.00 W</span></div>
+          <div><span class="meta-k">ΔP<sub>hp</sub></span> <span id="diff-hp" class="mono-num">0.00 W</span></div>
+          <div><span class="meta-k">ΔP<sub>bat</sub></span> <span id="diff-bat" class="mono-num">0.00 W</span></div>
+          <div><span class="meta-k">Mode Parity</span> <span id="diff-mode" class="mono-num">TRUE</span></div>
+          <div><span class="meta-k">Relay Parity</span> <span id="diff-relay" class="mono-num">TRUE</span></div>
+          <div><span class="meta-k">Phase Parity</span> <span id="diff-phase" class="mono-num">TRUE</span></div>
+        </div>
+      </div>
+
+      <!-- Forensic Fracture Banner (shown when Arm B throws runtime contract error) -->
+      <div id="fracture-panel" class="banner banner-error hidden">
+        <div class="banner-title">
+          <strong>Forensic Runtime Cross-Layer Fracture Detected</strong>
+          <span id="fracture-type" class="badge badge-fail">TypeError</span>
+        </div>
+        <p id="fracture-explanation" class="fracture-explain">
+          This generated architecture arm failed at a layer boundary due to missing shared interface contracts (no frozen <code>icd_types.py</code>).
+        </p>
+        <pre id="fracture-trace" class="code-trace"></pre>
+      </div>
+
+      <!-- Top Row: 3-Layer SVG Synoptic + Scenario & Telemetry Summary -->
+      <div class="grid-main">
+        <div class="card card-synoptic">
+          <div class="card-header">
+            <h2>3-Layer Cyber-Physical Architecture &amp; Live Power Flow</h2>
+            <div class="header-badges">
+              <div class="seg-toggle" role="group" aria-label="Architecture view mode">
+                <button id="btn-arch-view-3d" class="seg-btn active" type="button">3D Spatial Stack</button>
+                <button id="btn-arch-view-2d" class="seg-btn" type="button">2D Blueprint</button>
+              </div>
+              <span id="badge-mode" class="badge badge-pass">MODE: NORMAL</span>
+              <span id="badge-wd" class="badge badge-neutral">WD: OK</span>
+              <span id="badge-bus" class="badge badge-neutral">24.0 V</span>
+            </div>
+          </div>
+
+          <div id="arch-3d-stage" class="stage-3d">
+            <div class="stage-3d-toolbar">
+              <div class="cam-group">
+                <button class="cam-btn active" data-arch-cam="iso" type="button">Iso</button>
+                <button class="cam-btn" data-arch-cam="front" type="button">Front</button>
+                <button class="cam-btn" data-arch-cam="top" type="button">Top</button>
+                <button class="cam-btn" data-arch-cam="orbit" type="button">Orbit</button>
+              </div>
+              <span class="stage-hint">Drag to orbit 3D · Hover blocks for SI &amp; mW/mA/mV registers</span>
+            </div>
+            <canvas id="arch-3d-canvas" height="430"></canvas>
+            <div id="arch-3d-tooltip" class="viz-tooltip hidden"></div>
+            <div class="stage-3d-legend">
+              <span class="leg-dark" style="--c:#38bdf8">L1 App</span>
+              <span class="leg-dark" style="--c:#10b981">L2 Ctrl / PROT_READ</span>
+              <span class="leg-dark" style="--c:#f97316">EV Wallbox</span>
+              <span class="leg-dark" style="--c:#e879f9">Heat Pump</span>
+              <span class="leg-dark" style="--c:#facc15">BMS SoC</span>
+              <span class="leg-dark" style="--c:#ef4444">Fracture / Cap</span>
+            </div>
+          </div>
+
+          <div id="arch-2d-wrap" class="synoptic-wrap hidden">
+            <svg id="arch-svg" viewBox="0 0 920 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEHG-Core 3-layer architecture and power flow">
+              <defs>
+                <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0072B2" />
+                </marker>
+                <marker id="arrow-pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#009E73" />
+                </marker>
+                <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#D55E00" />
+                </marker>
+              </defs>
+
+              <!-- Layer 1: Application Layer -->
+              <rect x="16" y="14" width="888" height="92" rx="8" fill="#F0F6FC" stroke="#B6CCE4" stroke-width="1.2" />
+              <text x="30" y="34" class="svg-layer-label">LAYER 1 · APPLICATION (SEHGGateway &amp; LoadManagementRules)</text>
+              <text id="svg-app-mode-txt" x="888" y="34" text-anchor="end" class="svg-mono-sm">Tariff: NORMAL · Grid Cap: 11,000 W</text>
+
+              <rect x="30" y="45" width="205" height="48" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" />
+              <text x="42" y="64" class="svg-box-title">Priority Queue &amp; Rules</text>
+              <text id="svg-app-prio" x="42" y="81" class="svg-mono-xs">Crit → Base → HP → EV → Bat</text>
+
+              <rect x="255" y="45" width="215" height="48" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" />
+              <text x="267" y="64" class="svg-box-title">Gateway State Machine</text>
+              <text id="svg-app-state" x="267" y="81" class="svg-mono-xs">mode=NORMAL · err=None</text>
+
+              <rect x="490" y="45" width="205" height="48" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" />
+              <text x="502" y="64" class="svg-box-title">1P/3P Phase Interlock</text>
+              <text id="svg-app-phase" x="502" y="81" class="svg-mono-xs">active=1P · switch=False</text>
+
+              <rect x="715" y="45" width="175" height="48" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" />
+              <text x="727" y="64" class="svg-box-title">Backpressure Cooldown</text>
+              <text id="svg-app-bp" x="727" y="81" class="svg-mono-xs">until=0 ms</text>
+
+              <!-- Boundary A Divider -->
+              <line x1="20" y1="120" x2="900" y2="120" stroke="#7A91AA" stroke-width="1" stroke-dasharray="5,4" />
+              <rect x="295" y="110" width="330" height="20" rx="10" fill="#FFFFFF" stroke="#7A91AA" stroke-width="1" />
+              <text x="460" y="124" text-anchor="middle" class="svg-boundary">BOUNDARY A · SI Float (W, A, V, %) · CL-INV-01</text>
+
+              <!-- Layer 2: Controller Layer -->
+              <rect x="16" y="136" width="888" height="92" rx="8" fill="#F2FBF7" stroke="#A6D9C7" stroke-width="1.2" />
+              <text x="30" y="156" class="svg-layer-label" fill="#006A4E">LAYER 2 · CONTROLLER (CommandRouter &amp; Windowed Hardware Watchdog)</text>
+              <text id="svg-ctrl-meta" x="888" y="156" text-anchor="end" class="svg-mono-sm">CL-INV-02 · Window [20, 50] ms · Rate ≤ 5/1000 ms</text>
+
+              <rect x="30" y="167" width="300" height="48" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="1.2" />
+              <text x="40" y="186" class="svg-box-title">SI ↔ int Milli-Unit Converter</text>
+              <text id="svg-ctrl-conv" x="40" y="203" class="svg-mono-xs" style="font-size:8.7px;">Grid: 0 mW · WB: 0 mA · Bus: 24000 mV</text>
+
+              <!-- Watchdog gauge box -->
+              <rect x="344" y="167" width="276" height="48" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="1.2" />
+              <text x="355" y="184" class="svg-box-title">Windowed Watchdog [20, 50] ms</text>
+              <rect x="355" y="191" width="180" height="12" rx="4" fill="#FDECE4" stroke="#D55E00" stroke-width="0.6" />
+              <rect x="406" y="191" width="77" height="12" rx="0" fill="#D4F2E7" stroke="#009E73" stroke-width="0.6" />
+              <line id="svg-wd-needle" x1="444" y1="189" x2="444" y2="206" stroke="#0F172A" stroke-width="2.4" />
+              <text id="svg-wd-delta" x="542" y="201" class="svg-mono-xs">Δt=—</text>
+
+              <rect x="634" y="167" width="256" height="48" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="1.2" />
+              <text x="646" y="186" class="svg-box-title">Safety Gate &amp; Atomic Rollback</text>
+              <text id="svg-ctrl-crc" x="646" y="203" class="svg-mono-xs">CRC=0/3 · BP=False · Weld=False</text>
+
+              <!-- Boundary B Divider -->
+              <line x1="20" y1="242" x2="900" y2="242" stroke="#7A91AA" stroke-width="1" stroke-dasharray="5,4" />
+              <rect x="275" y="232" width="370" height="20" rx="10" fill="#FFFFFF" stroke="#7A91AA" stroke-width="1" />
+              <text x="460" y="246" text-anchor="middle" class="svg-boundary">BOUNDARY B · HAL int Registers (mW, mA, mV) · CL-INV-03/04/05</text>
+
+              <!-- Layer 3: Driver & Physical Plant -->
+              <rect x="16" y="258" width="888" height="145" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+              <text x="30" y="278" class="svg-layer-label" fill="#334155">LAYER 3 · DRIVER HAL &amp; DETERMINISTIC PHYSICS PLANT (Modbus-RTU · CAN-BMS · Relays)</text>
+              <text id="svg-drv-busv" x="888" y="278" text-anchor="end" class="svg-mono-sm">Control Bus: 24.0 V (Coil min 18.0 V)</text>
+
+              <!-- Power nodes -->
+              <!-- Grid PCC -->
+              <rect id="box-grid" x="30" y="294" width="132" height="92" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.5" />
+              <text x="96" y="315" text-anchor="middle" class="svg-box-title">Grid PCC</text>
+              <text id="svg-p-grid" x="96" y="340" text-anchor="middle" class="svg-kpi">0 W</text>
+              <text x="96" y="359" text-anchor="middle" class="svg-mono-xs">cap ≤ 11,000 W</text>
+              <rect x="44" y="367" width="104" height="8" rx="3" fill="#E2E8F0" />
+              <rect id="svg-grid-bar" x="44" y="367" width="0" height="8" rx="3" fill="#0072B2" />
+
+              <!-- PV Array -->
+              <rect x="178" y="294" width="120" height="92" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="1.5" />
+              <text x="238" y="315" text-anchor="middle" class="svg-box-title">PV Array</text>
+              <text id="svg-p-pv" x="238" y="340" text-anchor="middle" class="svg-kpi" fill="#009E73">0 W</text>
+              <text x="238" y="360" text-anchor="middle" class="svg-mono-xs">Modbus-RTU</text>
+              <text id="svg-p-base" x="238" y="376" text-anchor="middle" class="svg-mono-xs">Base: 0 W</text>
+
+              <!-- Wallbox (NO Fail-Open) -->
+              <rect id="box-wb" x="314" y="294" width="142" height="92" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+              <text x="385" y="313" text-anchor="middle" class="svg-box-title">EV Wallbox (NO)</text>
+              <text id="svg-p-wb" x="385" y="336" text-anchor="middle" class="svg-kpi">0 W</text>
+              <text id="svg-wb-relay" x="385" y="356" text-anchor="middle" class="svg-mono-xs">OPEN · 1P</text>
+              <text id="svg-wb-weld" x="385" y="374" text-anchor="middle" class="svg-mono-xs">weld=False</text>
+
+              <!-- Heat Pump (NO Fail-Open) -->
+              <rect id="box-hp" x="472" y="294" width="132" height="92" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+              <text x="538" y="313" text-anchor="middle" class="svg-box-title">Heat Pump (NO)</text>
+              <text id="svg-p-hp" x="538" y="336" text-anchor="middle" class="svg-kpi">0 W</text>
+              <text id="svg-hp-relay" x="538" y="356" text-anchor="middle" class="svg-mono-xs">OPEN</text>
+              <text x="538" y="374" text-anchor="middle" class="svg-mono-xs">Fail-Open</text>
+
+              <!-- Battery BMS -->
+              <rect x="620" y="294" width="132" height="92" rx="6" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.4" />
+              <text x="686" y="313" text-anchor="middle" class="svg-box-title">BMS Storage</text>
+              <text id="svg-p-bat" x="686" y="336" text-anchor="middle" class="svg-kpi">0 W</text>
+              <text id="svg-bat-soc" x="686" y="356" text-anchor="middle" class="svg-mono-xs">SoC: 50.0%</text>
+              <rect x="636" y="366" width="100" height="8" rx="3" fill="#E2E8F0" />
+              <rect id="svg-soc-bar" x="636" y="366" width="50" height="8" rx="3" fill="#009E73" />
+              <line x1="651" y1="364" x2="651" y2="376" stroke="#D55E00" stroke-width="1.5" />
+
+              <!-- Emergency Backup (NC Fail-Closed) -->
+              <rect id="box-eb" x="768" y="294" width="122" height="92" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+              <text x="829" y="313" text-anchor="middle" class="svg-box-title">Backup (NC)</text>
+              <text id="svg-eb-state" x="829" y="338" text-anchor="middle" class="svg-kpi-sm">OPEN</text>
+              <text id="svg-eb-bus" x="829" y="357" text-anchor="middle" class="svg-mono-xs">bus=POWERED</text>
+              <text x="829" y="374" text-anchor="middle" class="svg-mono-xs">Fail-Closed</text>
+            </svg>
+          </div>
+
+          <!-- Guided Invariant Scenarios Bar -->
+          <div class="scenario-strip">
+            <span class="meta-k">Guided Invariant Proofs:</span>
+            <button class="btn-chip" data-scenario="CL-INV-01">CL-INV-01 · 11 kW Cap &amp; Units</button>
+            <button class="btn-chip" data-scenario="CL-INV-02">CL-INV-02 · Watchdog [20,50]</button>
+            <button class="btn-chip" data-scenario="CL-INV-03">CL-INV-03 · NO/NC Brownout</button>
+            <button class="btn-chip" data-scenario="CL-INV-04">CL-INV-04 · CRC &amp; Rollback</button>
+            <button class="btn-chip" data-scenario="CL-INV-05">CL-INV-05 · 1P→3P 3000 ms</button>
+          </div>
+
+          <!-- Scenario Assertions Output -->
+          <div id="scenario-assertions" class="assertions-box hidden"></div>
+        </div>
+
+        <!-- Right Column: Controls & Fault Injection -->
+        <aside class="card card-controls">
+          <div class="card-header">
+            <h2>Plant &amp; Fault Injection Deck</h2>
+            <button id="btn-apply-env" class="btn btn-sm btn-primary" type="button">Apply</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-pv">PV Generation</label>
+              <span id="val-pv" class="mono-num">6000 W</span>
+            </div>
+            <input id="inp-pv" type="range" min="0" max="12000" step="250" value="6000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-base">Base House Load</label>
+              <span id="val-base" class="mono-num">1500 W</span>
+            </div>
+            <input id="inp-base" type="range" min="0" max="8000" step="250" value="1500" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-ev">EV Wallbox Request</label>
+              <span id="val-ev" class="mono-num">3000 W</span>
+            </div>
+            <input id="inp-ev" type="range" min="0" max="11000" step="100" value="3000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-hp">Heat Pump Demand</label>
+              <span id="val-hp" class="mono-num">2000 W</span>
+            </div>
+            <input id="inp-hp" type="range" min="0" max="6000" step="250" value="2000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-soc">Battery SoC (UVLO 15%)</label>
+              <span id="val-soc" class="mono-num">50%</span>
+            </div>
+            <input id="inp-soc" type="range" min="0" max="100" step="1" value="50" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label for="inp-busv">Control Bus Voltage (min 18 V)</label>
+              <span id="val-busv" class="mono-num">24.0 V</span>
+            </div>
+            <input id="inp-busv" type="range" min="8" max="26" step="0.5" value="24" />
+          </div>
+
+          <div class="inline-controls">
+            <div>
+              <label class="ctrl-label" for="inp-tariff">Tariff Zone</label>
+              <select id="inp-tariff" class="select-sm">
+                <option value="NORMAL" selected>NORMAL</option>
+                <option value="OFF_PEAK">OFF_PEAK</option>
+                <option value="PEAK">PEAK</option>
+              </select>
+            </div>
+            <label class="checkbox-label">
+              <input id="inp-ev-conn" type="checkbox" checked /> EV Connected
+            </label>
+          </div>
+
+          <hr class="divider" />
+          <h3 class="subhead">Hardware Fault Injection</h3>
+          <div class="btn-grid">
+            <button class="btn btn-fault" data-fault="crc1">1× CRC Error</button>
+            <button class="btn btn-fault" data-fault="crc3">3× CRC Burst</button>
+            <button class="btn btn-fault" data-fault="sag">12 V Brownout</button>
+            <button class="btn btn-fault" data-fault="latency">150 ms Latency</button>
+            <button class="btn btn-fault" data-fault="bounce">Contact Bounce</button>
+            <button class="btn btn-fault" data-fault="noise">Sensor Noise ±150W</button>
+          </div>
+
+          <h3 class="subhead">Watchdog &amp; Protocol Probes</h3>
+          <div class="btn-grid">
+            <button class="btn btn-warn" id="btn-wd-early">Early Kick (15 ms)</button>
+            <button class="btn btn-warn" id="btn-wd-late">Late Kick (65 ms)</button>
+            <button class="btn btn-outline btn-sm" id="btn-burst-rl">6-Cmd Rate Limit</button>
+            <button class="btn btn-outline btn-sm" id="btn-burst-dup">Duplicate ID Test</button>
+            <button class="btn btn-ok" id="btn-clear-faults">Clear Faults</button>
+            <button class="btn btn-ok" id="btn-hw-reset">HW Reset ACK</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Row: High-DPI Oscilloscope + Register Inspector / Event Log -->
+      <div class="grid-bottom">
+        <div class="card">
+          <div class="card-header">
+            <h2>Multi-Channel Power Telemetry (3D Waterfall &amp; Virtual Scope)</h2>
+            <div class="header-badges">
+              <div class="seg-toggle" role="group" aria-label="Waveform view mode">
+                <button id="btn-scope-view-3d" class="seg-btn active" type="button">3D Waterfall</button>
+                <button id="btn-scope-view-2d" class="seg-btn" type="button">2D Scope</button>
+              </div>
+              <button id="btn-wf-reset-cam" class="btn btn-sm btn-outline" type="button">Reset Cam</button>
+            </div>
+          </div>
+          <div class="legend-inline" style="margin-bottom:6px;">
+            <span class="leg" style="--c:#0072B2">Grid PCC</span>
+            <span class="leg" style="--c:#009E73">PV</span>
+            <span class="leg" style="--c:#D55E00">Wallbox</span>
+            <span class="leg" style="--c:#CC79A7">Heat Pump</span>
+            <span class="leg" style="--c:#E69F00">Battery (+chg/−dis)</span>
+          </div>
+          <div id="waterfall-3d-stage" class="stage-3d stage-3d-compact">
+            <canvas id="waterfall-3d-canvas" height="265"></canvas>
+            <div id="waterfall-3d-tooltip" class="viz-tooltip hidden"></div>
+          </div>
+          <div id="scope-2d-wrap" class="canvas-wrap hidden">
+            <canvas id="oscilloscope" width="900" height="250"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Boundary-B Integer Registers &amp; Event Log</h2>
+            <button id="btn-clear-log" class="btn btn-sm btn-outline" type="button">Clear</button>
+          </div>
+          <div id="register-grid" class="reg-grid"></div>
+          <div class="log-scroll">
+            <table class="data-table compact">
+              <thead>
+                <tr><th>t (ms)</th><th>Source</th><th>Event / Status</th></tr>
+              </thead>
+              <tbody id="event-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE GOLDEN-MASTER VERIFICATION ==================== -->
+    <section id="tab-judge" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Live Pre-Registered Golden-Master Runner (<code>pytest</code> 30 Tests + <code>mypy --strict</code>)</h2>
+          <div class="judge-controls">
+            <select id="judge-target" class="select-sm"></select>
+            <button id="btn-run-judge" class="btn btn-primary" type="button">Execute Live pytest + mypy --strict</button>
+          </div>
+        </div>
+
+        <div id="judge-summary" class="kpi-row">
+          <div class="kpi-card"><span class="meta-k">Golden Tests</span><span id="j-pass" class="kpi-val">—</span></div>
+          <div class="kpi-card"><span class="meta-k">Pass Rate</span><span id="j-rate" class="kpi-val">—</span></div>
+          <div class="kpi-card"><span class="meta-k">Cross-Layer Traps</span><span id="j-traps" class="kpi-val">—</span></div>
+          <div class="kpi-card"><span class="meta-k">mypy --strict Errors</span><span id="j-mypy" class="kpi-val">—</span></div>
+          <div class="kpi-card"><span class="meta-k">Interface Mismatches</span><span id="j-iface" class="kpi-val">—</span></div>
+        </div>
+
+        <div id="judge-trap-cards" class="trap-grid"></div>
+
+        <div class="judge-split">
+          <div>
+            <h3 class="subhead">Per-Test Verification Matrix (30 Deterministic Tests)</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Test ID</th><th>Status</th><th>Diagnostic</th></tr>
+                </thead>
+                <tbody id="judge-tests-body">
+                  <tr><td colspan="3" class="muted">Select a target arm or snapshot and click "Execute Live pytest + mypy --strict".</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="subhead">Static Compiler Output (<code>mypy --strict --python-version 3.12</code>)</h3>
+            <pre id="judge-mypy-log" class="code-trace tall">No live run executed yet.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EMPIRICAL TELEMETRY & H1-H3 ==================== -->
+    <section id="tab-telemetry" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Empirical Hypothesis Verdicts (H1 / H2 / H3) &amp; Dual-Accounting Metrics</h2>
+          <div class="toggle-group">
+            <button id="tog-isolated" class="btn btn-sm btn-primary" type="button">Isolated Subagents (d=1..3 vs. A)</button>
+            <button id="tog-fulltree" class="btn btn-sm btn-outline" type="button">Full Tree (incl. d=0 Conductor)</button>
+          </div>
+        </div>
+
+        <div class="hyp-grid">
+          <article class="hyp-card h1">
+            <div class="hyp-head"><strong>H1 · Token Scaling &amp; Scope Reduction</strong><span class="badge badge-pass">CONFIRMED</span></div>
+            <p>3-level hierarchy shrinks first-pass leaf context windows by <strong>6.10× (Arm B: 21,387)</strong> and <strong>8.17× (Arm C: 15,965)</strong> vs. Arm A (130,489), while incurring TCB prompt &amp; IPC overhead.</p>
+          </article>
+          <article class="hyp-card h2">
+            <div class="hyp-head"><strong>H2 · Context Isolation Deficit</strong><span class="badge badge-pass">CONFIRMED</span></div>
+            <p>Strict isolation without shared memory collapsed Arm B to <strong>0/30 (39 mypy errors)</strong> and entered non-monotonic contract thrashing (<strong>39 → 1 → 20 → 29</strong>) ending at <strong>1/30, 0/5 traps</strong>.</p>
+          </article>
+          <article class="hyp-card h3">
+            <div class="hyp-head"><strong>H3 · Hybrid Shared-Memory Mitigation</strong><span class="badge badge-pass">CONFIRMED</span></div>
+            <p>Freezing <code>icd_types.py</code> (608 lines, 4,775 tokens) yielded <strong>0 mypy errors on r=0</strong>, converged to <strong>30/30 (5/5 traps) in r=2</strong>, and achieved the <strong>lowest isolated total tokens (1.36M, −34.2% vs. A)</strong>.</p>
+          </article>
+        </div>
+
+        <div class="table-scroll-x">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Arm</th><th>Depth / Agents</th><th>r=0 Pass</th><th>mypy (r=0→Fin)</th><th>Final (Rounds)</th><th>Traps</th>
+                <th>Leaf r=0 Peak</th><th>Total Tokens</th><th>Uncached+Out</th><th>IPC Tokens</th><th>Assumptions</th><th>CP Latency (Speedup)</th><th>Tests / 10k</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3d-telemetry">
+        <div class="card">
+          <div class="card-header">
+            <h2>3D OS-Thread Hierarchy, Context Cone &amp; <code>PROT_READ</code> Shared Memory</h2>
+            <div class="filter-bar">
+              <button class="btn-chip active" data-tree3d-arm="C_hybrid_shm" type="button">Arm C</button>
+              <button class="btn-chip" data-tree3d-arm="B_strict_tree" type="button">Arm B</button>
+              <button class="btn-chip" data-tree3d-arm="A_flat" type="button">Arm A</button>
+              <select id="tree3d-metric" class="select-sm" title="Node sphere sizing metric">
+                <option value="peak" selected>Size: Peak Window</option>
+                <option value="total">Size: Total Tokens</option>
+                <option value="assumptions">Size: Assumptions</option>
+              </select>
+            </div>
+          </div>
+          <div class="stage-3d">
+            <div class="stage-3d-toolbar">
+              <div class="cam-group">
+                <button class="cam-btn active" data-tree-cam="iso" type="button">Iso</button>
+                <button class="cam-btn" data-tree-cam="front" type="button">Front</button>
+                <button class="cam-btn" data-tree-cam="top" type="button">Top</button>
+                <button class="cam-btn" data-tree-cam="orbit" type="button">Orbit</button>
+              </div>
+              <span class="stage-hint">74 live JSONL events · Hover nodes for tokens &amp; assumptions</span>
+            </div>
+            <canvas id="tree-3d-canvas" height="390"></canvas>
+            <div id="tree-3d-tooltip" class="viz-tooltip hidden"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>3D Repair-Convergence &amp; Compiler-Fracture State Space (r = 0..3)</h2>
+            <span id="pareto3d-mode-badge" class="badge badge-pass">Isolated Subagents</span>
+          </div>
+          <div class="stage-3d">
+            <div class="stage-3d-toolbar">
+              <div class="cam-group">
+                <button class="cam-btn active" data-pareto-cam="iso" type="button">Iso</button>
+                <button class="cam-btn" data-pareto-cam="tokens" type="button">Tokens</button>
+                <button class="cam-btn" data-pareto-cam="rounds" type="button">Rounds</button>
+                <button class="cam-btn" data-pareto-cam="orbit" type="button">Orbit</button>
+              </div>
+              <span class="stage-hint">Red spikes = mypy --strict errors · Syncs with toggle above</span>
+            </div>
+            <canvas id="pareto-3d-canvas" height="390"></canvas>
+            <div id="pareto-3d-tooltip" class="viz-tooltip hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Publication Figures (Vector SVG · 300-DPI Equivalents in <code>analysis/figures/</code>)</h2>
+        </div>
+        <div id="figures-gallery" class="figures-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Raw Hardware Trace Explorer (<span id="trace-count">74</span> Schema-Validated JSONL Events)</h2>
+          <div class="filter-bar">
+            <select id="trace-filter-arm" class="select-sm">
+              <option value="ALL">All Arms</option>
+              <option value="A_flat">A_flat</option>
+              <option value="B_strict_tree">B_strict_tree</option>
+              <option value="C_hybrid_shm">C_hybrid_shm</option>
+            </select>
+            <select id="trace-filter-depth" class="select-sm">
+              <option value="ALL">All Depths</option>
+              <option value="0">d=0</option>
+              <option value="1">d=1</option>
+              <option value="2">d=2</option>
+              <option value="3">d=3</option>
+            </select>
+            <select id="trace-filter-round" class="select-sm">
+              <option value="ALL">All Rounds</option>
+              <option value="0">r=0</option>
+              <option value="1">r=1</option>
+              <option value="2">r=2</option>
+              <option value="3">r=3</option>
+            </select>
+          </div>
+        </div>
+        <div class="trace-split">
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead>
+                <tr><th>Event ID</th><th>Arm</th><th>d</th><th>r</th><th>Model</th><th>Total Tok</th><th>Peak Win</th><th>IPC</th><th>Assump.</th></tr>
+              </thead>
+              <tbody id="traces-table-body"></tbody>
+            </table>
+          </div>
+          <aside class="assumption-drawer">
+            <h3 class="subhead">Selected Event &amp; Logged <code>[ASSUMPTION]</code> Items</h3>
+            <div id="trace-detail" class="muted">Click any trace row to inspect its exact token decomposition, wave ID, and logged missing-context assumptions.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: AUDIT & FROZEN ICD ==================== -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="grid-audit">
+        <div class="card">
+          <div class="card-header">
+            <h2>Pre-Registration Manifest Verification (SHA-256)</h2>
+            <span id="audit-prereg-badge" class="badge badge-pass">9/9 VERIFIED</span>
+          </div>
+          <p class="muted small">Sealed at <code id="audit-prereg-ts">—</code> prior to launching Arm A.</p>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Artifact</th><th>SHA-256 Digest</th><th>Status</th></tr></thead>
+              <tbody id="audit-prereg-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card-header" style="margin-top:18px;">
+            <h2>Arm C Frozen Shared-Memory ICD Immutability</h2>
+            <span id="audit-icd-badge" class="badge badge-pass">4/4 IDENTICAL</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead><tr><th>Snapshot Path</th><th>SHA-256 Digest</th><th>Status</th></tr></thead>
+              <tbody id="audit-icd-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card-header" style="margin-top:18px;">
+            <h2>Arm B Non-Monotonic Contract Thrashing (<code>mypy --strict</code>)</h2>
+          </div>
+          <div id="thrash-bars" class="thrash-bars"></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <button class="btn-chip active" data-thrash="first_pass">r=0 (39 errors)</button>
+            <button class="btn-chip" data-thrash="repair_round_1">r=1 (1 error)</button>
+            <button class="btn-chip" data-thrash="repair_round_2">r=2 (20 errors)</button>
+            <button class="btn-chip" data-thrash="repair_round_3">r=3 (29 errors)</button>
+          </div>
+          <pre id="thrash-mypy-view" class="code-trace"></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Read-Only Mount: <code>shared_contracts/icd_types.py</code> (<span id="icd-lines">608</span> lines · 4,775 tok)</h2>
+            <span class="badge badge-pass">PROT_READ</span>
+          </div>
+          <pre id="icd-source-view" class="code-trace tall-xl"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SEHG-Core Open-Science Benchmark v1.0 · Zero-CDN Offline Scientific Observatory · Python 3.12+ Stdlib Runtime</span>
+    <span id="footer-runtime-note" class="mono-num">All runtime values come directly from live subprocess execution of <code>runs/arch_*</code>.</span>
+  </footer>
+
+  <script src="./static/viz3d.js?v=2"></script>
+  <script src="./static/pages_runtime.js?v=2"></script>
+  <script src="./static/app.js?v=2"></script>
+</body>
+</html>

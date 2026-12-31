@@ -1,0 +1,1 @@
+Deliverables `tests/test_qa_blackbox.py` and `ipc/p4_r1_qa_ticket.md` (with `=== EXPLICIT_ASSUMPTIONS ===`) have been transmitted to `Neon-Master-Orchestrator` (`0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5`).

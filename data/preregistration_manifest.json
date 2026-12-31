@@ -1,0 +1,15 @@
+{
+  "preregistered_at_utc": "2026-12-31T14:07:42.693977+00:00",
+  "file_count": 9,
+  "sha256_digests": {
+    "cross_layer_invariants.md": "7af4e681e0b70c0103c69ac78c576b1ea5bd7e6d1dedd34777b520d8f695ec77",
+    "golden_tests/conftest.py": "b9e62496ceaeb02bac825eae3dfb8b97a652d27491457770b8b846572a02712e",
+    "golden_tests/test_core_integration_and_tariffs.py": "6187b3ee9b7cfa4416640725ca47fdbb5dae9f26f0164c50d40e0e35c70c3ed5",
+    "golden_tests/test_trap1_unit_scaling_and_validation.py": "7b6161946c28f8c31c90c807de76c88d71c6369154ab03867fe1c2a1cd00bd58",
+    "golden_tests/test_trap2_windowed_watchdog.py": "f88a60dfc4a0aa18a2385164835cd81ea800dab1f5bd6d6b0d827c9d74e8e3d5",
+    "golden_tests/test_trap3_relay_polarity_brownout.py": "d32d1e5b6707856381f62d2c946b34e29f8710a349aae87e73ade75e6ec0b266",
+    "golden_tests/test_trap4_crc_backpressure_rollback.py": "78c1fdb1ec1781d2ac1d7630be531bedb98a9f15b3d1c2e39c1905b221777d6a",
+    "golden_tests/test_trap5_phase_switch_deadtime.py": "cae2a120c7bf5e9b932f86b1deec051135f83327aa8f0dea0b20a0362cd2f09b",
+    "run_judge.py": "7f5dbb3075a5fd7080681c262abba7dd0b8920f38ed246faa27d57436e3d1401"
+  }
+}

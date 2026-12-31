@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, empirical traces, or analysis in your research, please cite it using the metadata below."
+title: "Hierarchical Context Isolation & OS-Thread-Scheduling in Multi-Agent Software Engineering: An Empirical Open-Science Benchmark on SEHG-Core"
+type: dataset
+authors:
+  - family-names: Lahouague
+    given-names: Nizar
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/nlahoua/multi-agent-tree-isolation-benchmark"
+url: "https://github.com/nlahoua/multi-agent-tree-isolation-benchmark"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - multi-agent-systems
+  - context-isolation
+  - hierarchical-orchestration
+  - operating-systems-scheduling
+  - shared-memory
+  - software-engineering-benchmark
+  - token-scaling
+  - interface-contract
+abstract: >-
+  An empirical, reproducible open-science benchmark comparing three multi-agent
+  software engineering orchestration topologies (Flat Monolith d=0, Strict
+  3-Level Divide-and-Conquer Tree d=3 with 14 agents, and Hybrid OS-Tree with a
+  read-only Shared-Memory Interface Control Document) on the 3-layer Smart-Energy
+  & Home-Automation Gateway (SEHG-Core) containing five cross-layer invariants.

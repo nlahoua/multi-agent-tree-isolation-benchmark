@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/*", "fix/*", "docs/*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Traces, SHA-256, 30 Golden Tests, mypy --strict, HIL Smoke & Links
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Shell script syntax check
+        run: |
+          set -euo pipefail
+          mapfile -t SH_FILES < <(find . -name '*.sh' -not -path './.git/*' | sort)
+          for f in "${SH_FILES[@]}"; do
+            bash -n "$f"
+          done
+          echo "[ci] bash -n PASS for ${#SH_FILES[@]} scripts."
+
+      - name: Install package and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Validate 74 raw JSONL telemetry traces against schema
+        run: python telemetry/trace_logger.py validate-all
+
+      - name: Verify SHA-256 manifests, run 30 Golden Tests + mypy --strict & assert CSV metrics
+        run: |
+          python evaluation/evaluate_all_arms.py
+          python - <<'PY'
+          import csv
+          with open("data/summary_metrics.csv", "r", encoding="utf-8") as fh:
+              rows = {r["architecture_arm"]: r for r in csv.DictReader(fh)}
+          assert int(rows["A_flat"]["final_passed_tests"]) == 30
+          assert int(rows["A_flat"]["final_mypy_errors"]) == 0
+          assert int(rows["B_strict_tree"]["final_passed_tests"]) == 1
+          assert int(rows["B_strict_tree"]["final_mypy_errors"]) == 29
+          assert int(rows["C_hybrid_shm"]["final_passed_tests"]) == 30
+          assert int(rows["C_hybrid_shm"]["final_mypy_errors"]) == 0
+          print("[ci] summary_metrics.csv assertions PASS")
+          PY
+
+      - name: Headless ObservatoryController HIL & Lockstep smoke test
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, ".")
+          from ui.live_dashboard import ObservatoryController
+
+          ctrl = ObservatoryController()
+          try:
+              ov = ctrl.get_overview()
+              assert ov["prereg_verified_count"] == 9, ov["prereg_verified_count"]
+              assert ov["icd_verified_count"] == 4, ov["icd_verified_count"]
+              assert ov["raw_trace_count"] == 74, ov["raw_trace_count"]
+
+              ls_init = ctrl.sim_action({"arm": "A_vs_C", "action": "init", "payload": {"seed": 42}})
+              ls_step = ctrl.sim_action({"arm": "A_vs_C", "action": "step", "payload": {"dt_ms": 35, "count": 5, "send_heartbeat": True}})
+              assert ls_init["ok"] and ls_step["ok"]
+              assert ls_step["diff"]["equivalent"] is True, ls_step["diff"]
+              assert ls_step["diff"]["max_abs_power_delta_w"] == 0.0, ls_step["diff"]
+
+              for inv in ("CL-INV-01", "CL-INV-02", "CL-INV-03", "CL-INV-04", "CL-INV-05"):
+                  res = ctrl.sim_action({"arm": "C_hybrid_shm", "action": "run_scenario", "payload": {"scenario_id": inv}})
+                  assert res["ok"], f"{inv} failed ok"
+                  assert res["primary"]["all_checks_passed"] is True, f"{inv}: {res['primary'].get('checks')}"
+
+              print("[ci] ObservatoryController smoke test PASS (A||C equivalent, 5/5 scenarios PASS)")
+          finally:
+              ctrl.close()
+          PY
+
+      - name: Regenerate 300-DPI figures and verify Markdown links
+        run: |
+          python analysis/generate_plots.py
+          python tools/check_links.py

@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.py text eol=lf
+# Preserve byte-exact line endings for SHA-256-frozen artifacts across OSes:
+runs/arch_C_hybrid_shm/**/icd_types.py -text
+specs/cross_layer_invariants.md text eol=lf
+evaluation/run_judge.py text eol=lf
+evaluation/golden_tests/*.py text eol=lf
+*.png binary
+*.svg text eol=lf

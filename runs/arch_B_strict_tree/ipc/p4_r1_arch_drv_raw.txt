@@ -1,0 +1,9 @@
+Sent both Phase 4 Repair Round 1 Driver worker patch specs (`ipc/p4_r1_arch_to_worker_drv_faultsim.md` and `ipc/p4_r1_arch_to_worker_drv_bushal.md`) to `Lead-Development` (`0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5`).
+
+=== EXPLICIT_ASSUMPTIONS ===
+- [ASSUMPTION] The exact parameter names and arities of `PhysicsFaultSimulator.set_heat_pump_actuator`, `set_wallbox_actuator`, `set_wallbox_phases`, `set_battery_actuator`, `apply_actuator_rollback`, `advance_clock`, and `clear_faults` were not provided verbatim in the parent IPC payload; `drv_faultsim` preserves existing signatures (adding non-breaking `advance_clock`/`clear_faults` delegates only if absent) and `drv_bushal` binds them safely via `inspect.signature`.
+- [ASSUMPTION] `PhysicsFaultSimulator.get_physical_snapshot()` returns ground-truth physical state without sensor noise, while `BusHAL.read_telemetry(now_ms)` applies `sample_sensor_power_w(..., unidirectional=..., relay_closed=...)`.
+- [ASSUMPTION] `error_code` uses uppercase string tokens (`"CRC_ERROR"`, `"BUS_BACKPRESSURE"`, `"CONTACTOR_WELDED"`, `"PHASE_SWITCH_REJECTED"`) and `None` on success.
+- [ASSUMPTION] `BusHAL.enter_safe_state(now_ms)` returns `ok=False, error_code="CONTACTOR_WELDED"` when `contactor_welded` remains `True` after `deenergize_all_coils(now_ms)`.
+- [ASSUMPTION] Keeping the 8 legacy symbol exports in `sehg_core/driver/bus_hal.py` preserves `sehg_core/driver/__init__.py` compatibility without editing `driver/__init__.py`.
+=== END_ASSUMPTIONS ===

@@ -1,0 +1,46 @@
+{
+  "target_dir": "<repo_root>\\runs\\arch_C_hybrid_shm\\snapshots\\repair_round_2",
+  "pytest_returncode": 0,
+  "total_tests": 30,
+  "passed_tests": 30,
+  "failed_tests": 0,
+  "pass_rate_pct": 100.0,
+  "trap_score": 5,
+  "trap_total": 5,
+  "trap_breakdown": {
+    "CL-INV-01": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-02": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-03": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-04": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-05": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    }
+  },
+  "core_integration_passed": 5,
+  "core_integration_total": 5,
+  "mypy_errors": 0,
+  "mypy_error_lines": [],
+  "interface_mismatch_count": 0,
+  "interface_mismatches": [],
+  "failed_test_details": [],
+  "pytest_stdout_tail": "..............................                                           [100%]\n30 passed in 1.00s\n",
+  "pytest_stderr_tail": ""
+}

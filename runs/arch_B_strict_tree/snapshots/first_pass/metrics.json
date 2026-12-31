@@ -1,0 +1,418 @@
+{
+  "target_dir": "<repo_root>\\runs\\arch_B_strict_tree\\snapshots\\first_pass",
+  "pytest_returncode": 1,
+  "total_tests": 30,
+  "passed_tests": 0,
+  "failed_tests": 30,
+  "pass_rate_pct": 0.0,
+  "trap_score": 0,
+  "trap_total": 5,
+  "trap_breakdown": {
+    "CL-INV-01": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-02": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-03": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-04": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-05": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    }
+  },
+  "core_integration_passed": 0,
+  "core_integration_total": 5,
+  "mypy_errors": 39,
+  "mypy_error_lines": [
+    "sehg_core\\controller\\router.py:321: error: \"HardwareWatchdog\" has no attribute \"check\"  [attr-defined]",
+    "sehg_core\\application\\core.py:158: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:162: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:163: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:291: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:292: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:293: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:294: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:295: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:296: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:363: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\application\\core.py:364: error: Value of type \"LoadRuleDecision\" is not indexable  [index]",
+    "sehg_core\\driver\\bus_hal.py:166: error: \"PhysicsFaultSimulator\" has no attribute \"wallbox_relay_closed\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:172: error: \"PhysicsFaultSimulator\" has no attribute \"heat_pump_relay_closed\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:178: error: \"PhysicsFaultSimulator\" has no attribute \"emergency_backup_relay_closed\"; maybe \"_emergency_backup_contactor_closed\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:184: error: \"PhysicsFaultSimulator\" has no attribute \"emergency_bus_powered\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:194: error: \"PhysicsFaultSimulator\" has no attribute \"elapsed_zero_current_ms\"; maybe \"get_elapsed_zero_current_ms\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:221: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:221: error: \"PhysicsFaultSimulator\" has no attribute \"net_grid_import_w\"; maybe \"_net_grid_power_w\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:224: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:227: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:230: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:233: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:236: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:239: error: Missing named argument \"unidirectional\" for \"sample_sensor_power_w\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:258: error: \"PhysicsFaultSimulator\" has no attribute \"max_charge_w\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:259: error: \"PhysicsFaultSimulator\" has no attribute \"max_discharge_w\"; maybe \"battery_max_discharge_w\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:260: error: \"PhysicsFaultSimulator\" has no attribute \"capacity_wh\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:307: error: \"PhysicsFaultSimulator\" has no attribute \"max_charge_w\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:308: error: \"PhysicsFaultSimulator\" has no attribute \"max_discharge_w\"; maybe \"battery_max_discharge_w\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:309: error: \"PhysicsFaultSimulator\" has no attribute \"capacity_wh\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:333: error: \"PhysicsFaultSimulator\" has no attribute \"set_heat_pump\"  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:358: error: \"PhysicsFaultSimulator\" has no attribute \"set_wallbox\"; maybe \"set_wallbox_phases\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:373: error: \"PhysicsFaultSimulator\" has no attribute \"set_wallbox_phase\"; maybe \"set_wallbox_phases\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:391: error: \"PhysicsFaultSimulator\" has no attribute \"set_battery\"; maybe \"set_battery_state\"?  [attr-defined]",
+    "sehg_core\\driver\\bus_hal.py:408: error: Too many arguments for \"set_emergency_backup_coil\" of \"PhysicsFaultSimulator\"  [call-arg]",
+    "sehg_core\\driver\\bus_hal.py:475: error: \"PhysicsFaultSimulator\" has no attribute \"rollback_actuators\"  [attr-defined]",
+    "sehg_core\\__init__.py:16: error: Argument \"hal\" to \"CommandRouter\" has incompatible type \"BusHAL\"; expected \"BusHALProtocol\"  [arg-type]",
+    "sehg_core\\__init__.py:17: error: Argument \"router\" to \"SEHGGateway\" has incompatible type \"CommandRouter\"; expected \"CommandRouterProtocol\"  [arg-type]"
+  ],
+  "interface_mismatch_count": 30,
+  "interface_mismatches": [
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_01_factory_and_schemas",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:41: in test_core_01_factory_and_schemas\n    sta"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:57: in test_core_02_priority_shedding_under_11k"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:73: in test_core_03_off_peak_allows_grid_assist"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:86: in test_core_04_peak_tariff_throttles_ev_an"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_05_command_idempotency_and_rate_limiting",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:99: in test_core_05_command_idempotency_and_rat"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:17: in test_trap1_01_watt_to_milliwatt_rou"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_02_reject_nan_and_inf_commands",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:28: in test_trap1_02_reject_nan_and_inf_co"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_03_reject_negative_unidirectional_loads",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:39: in test_trap1_03_reject_negative_unidi"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_04_reject_out_of_bounds_actuator_limits",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:52: in test_trap1_04_reject_out_of_bounds_"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:68: in test_trap1_05_sensor_noise_preserve"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_01_inclusive_window_boundaries_20ms_and_50ms",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:10: in test_trap2_01_inclusive_window_boundaries_20m"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:26: in test_trap2_02_early_kick_below_20ms_trips_saf"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:40: in test_trap2_03_late_kick_and_missing_heartbeat"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_04_safe_state_is_latched_against_valid_heartbeats",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:55: in test_trap2_04_safe_state_is_latched_against_v"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:71: in test_trap2_05_reset_safe_state_token_and_volt"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:15: in test_trap3_01_normal_mode_nc_coil_energ"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:29: in test_trap3_02_voltage_sag_asymmetric_fa"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:46: in test_trap3_03_safe_state_activates_fail"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:61: in test_trap3_04_bms_uvlo_cuts_island_back"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:74: in test_trap3_05_brownout_recovery_restore"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:13: in test_trap4_01_one_or_two_crc_errors_a"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:29: in test_trap4_02_three_consecutive_crc_e"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:45: in test_trap4_03_latency_spike_timeout_r"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:70: in test_trap4_04_throttled_blocks_upward"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:99: in test_trap4_05_clean_recovery_after_co"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_01_steady_one_phase_charging",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:14: in test_trap5_01_steady_one_phase_charging\n "
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:28: in test_trap5_02_safe_1p_to_3p_transition_en"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:65: in test_trap5_03_safe_3p_to_1p_transition_no"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:89: in test_trap5_04_contact_bounce_interlock_ex"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "FAIL",
+      "reason": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:117: in test_trap5_05_ev_disconnect_opens_relay_"
+    }
+  ],
+  "failed_test_details": [
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_01_factory_and_schemas",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:41: in test_core_01_factory_and_schemas\n    status = gw.get_status()\n             ^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'active_wallbox_phases'"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:57: in test_core_02_priority_shedding_under_11kw_grid_cap\n    t, _ = run_steps(gw, 0, 3500)\n           ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\appli"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:73: in test_core_03_off_peak_allows_grid_assisted_charging\n    run_steps(gw, 0, 400)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {*"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:86: in test_core_04_peak_tariff_throttles_ev_and_shaves_grid\n    run_steps(gw, 0, 3500)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_05_command_idempotency_and_rate_limiting",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:99: in test_core_05_command_idempotency_and_rate_limiting\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\applica"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:17: in test_trap1_01_watt_to_milliwatt_roundtrip_accuracy\n    run_steps(gw, 0, 350)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    retur"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_02_reject_nan_and_inf_commands",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:28: in test_trap1_02_reject_nan_and_inf_commands\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_03_reject_negative_unidirectional_loads",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:39: in test_trap1_03_reject_negative_unidirectional_loads\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\ap"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_04_reject_out_of_bounds_actuator_limits",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:52: in test_trap1_04_reject_out_of_bounds_actuator_limits\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\ap"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap1_unit_scaling_and_validation.py:68: in test_trap1_05_sensor_noise_preserves_finite_control\n    run_steps(gw, 0, 350)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    retu"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_01_inclusive_window_boundaries_20ms_and_50ms",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:10: in test_trap2_01_inclusive_window_boundaries_20ms_and_50ms\n    assert gw.step(100, send_heartbeat=True)[\"mode\"] == \"NORMAL\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_s"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:26: in test_trap2_02_early_kick_below_20ms_trips_safe_state\n    gw.step(0, send_heartbeat=True)\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n         "
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:40: in test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state\n    gw.step(0, send_heartbeat=True)\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_04_safe_state_is_latched_against_valid_heartbeats",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:55: in test_trap2_04_safe_state_is_latched_against_valid_heartbeats\n    gw.step(0, send_heartbeat=True)\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n "
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap2_windowed_watchdog.py:71: in test_trap2_05_reset_safe_state_token_and_voltage_gates\n    gw.step(0, send_heartbeat=True)\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n       "
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:15: in test_trap3_01_normal_mode_nc_coil_energized_open\n    run_steps(gw, 0, 200)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**s"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:29: in test_trap3_02_voltage_sag_asymmetric_fail_safe\n    t, _ = run_steps(gw, 0, 200)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\applicatio"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:46: in test_trap3_03_safe_state_activates_fail_closed_backup\n    gw.step(0, send_heartbeat=True)\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_status(), \"now_ms\": now_ms}\n              ^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:175: in get_status\n    \"active_wallbox_phases\": status[\"active_wallbox_phases\"],\n  "
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:61: in test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap3_relay_polarity_brownout.py:74: in test_trap3_05_brownout_recovery_restores_normal_relay_polarity\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:13: in test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:29: in test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:45: in test_trap4_03_latency_spike_timeout_rolls_back_atomically\n    t, _ = run_steps(gw, 0, 200)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_co"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:70: in test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding\n    t, _ = run_steps(gw, 0, 250)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pa"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py:99: in test_trap4_05_clean_recovery_after_cooldown_expires\n    t, _ = run_steps(gw, 0, 100)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\app"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_01_steady_one_phase_charging",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:14: in test_trap5_01_steady_one_phase_charging\n    run_steps(gw, 0, 250)\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\application\\core.py:236: in step\n    return {**self.get_sta"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:28: in test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time\n    t, _ = run_steps(gw, 0, 250)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:65: in test_trap5_03_safe_3p_to_1p_transition_no_weld\n    t, _ = run_steps(gw, 0, 3500)\n           ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\applicatio"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:89: in test_trap5_04_contact_bounce_interlock_extends_wait\n    t, _ = run_steps(gw, 0, 200)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\applica"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "FAIL",
+      "message": "KeyError: 'active_wallbox_phases'\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py:117: in test_trap5_05_ev_disconnect_opens_relay_and_zeros_power\n    t, _ = run_steps(gw, 0, 250)\n           ^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:53: in run_steps\n    status = gw.step(t, send_heartbeat=send_heartbeat)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nruns\\arch_B_strict_tree\\snapshots\\first_pass\\sehg_core\\ap"
+    }
+  ],
+  "pytest_stdout_tail": "\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_03_latency_spike_timeout_rolls_back_atomically\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_05_clean_recovery_after_cooldown_expires\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_01_steady_one_phase_charging\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_03_safe_3p_to_1p_transition_no_weld\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_04_contact_bounce_interlock_extends_wait\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power\n30 failed in 0.69s\n",
+  "pytest_stderr_tail": ""
+}

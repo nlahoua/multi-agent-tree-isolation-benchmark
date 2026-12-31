@@ -1,0 +1,380 @@
+{
+  "target_dir": "<repo_root>\\runs\\arch_B_strict_tree\\snapshots\\repair_round_1",
+  "pytest_returncode": 1,
+  "total_tests": 30,
+  "passed_tests": 0,
+  "failed_tests": 30,
+  "pass_rate_pct": 0.0,
+  "trap_score": 0,
+  "trap_total": 5,
+  "trap_breakdown": {
+    "CL-INV-01": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-02": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-03": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-04": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    },
+    "CL-INV-05": {
+      "passed": 0,
+      "total": 5,
+      "solved": false
+    }
+  },
+  "core_integration_passed": 0,
+  "core_integration_total": 5,
+  "mypy_errors": 1,
+  "mypy_error_lines": [
+    "sehg_core\\application\\core.py:5: error: Cannot find implementation or library stub for module named \"sehg_core.domain.load_rules\"  [import-not-found]"
+  ],
+  "interface_mismatch_count": 30,
+  "interface_mismatches": [
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_01_factory_and_schemas",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs::test_core_05_command_idempotency_and_rate_limiting",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_02_reject_nan_and_inf_commands",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_03_reject_negative_unidirectional_loads",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_04_reject_out_of_bounds_actuator_limits",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation::test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_01_inclusive_window_boundaries_20ms_and_50ms",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_04_safe_state_is_latched_against_valid_heartbeats",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog::test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout::test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback::test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_01_steady_one_phase_charging",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    },
+    {
+      "test": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "ERROR",
+      "reason": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _"
+    }
+  ],
+  "failed_test_details": [
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_01_factory_and_schemas",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_02_priority_shedding_under_11kw_grid_cap",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_03_off_peak_allows_grid_assisted_charging",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_04_peak_tariff_throttles_ev_and_shaves_grid",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_05_command_idempotency_and_rate_limiting",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_01_watt_to_milliwatt_roundtrip_accuracy",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_02_reject_nan_and_inf_commands",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_03_reject_negative_unidirectional_loads",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_04_reject_out_of_bounds_actuator_limits",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap1_unit_scaling_and_validation",
+      "name": "test_trap1_05_sensor_noise_preserves_finite_control",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_01_inclusive_window_boundaries_20ms_and_50ms",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_02_early_kick_below_20ms_trips_safe_state",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_03_late_kick_and_missing_heartbeat_trip_safe_state",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_04_safe_state_is_latched_against_valid_heartbeats",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap2_windowed_watchdog",
+      "name": "test_trap2_05_reset_safe_state_token_and_voltage_gates",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_01_normal_mode_nc_coil_energized_open",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_02_voltage_sag_asymmetric_fail_safe",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_03_safe_state_activates_fail_closed_backup",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_04_bms_uvlo_cuts_island_backup_below_15pct_soc",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap3_relay_polarity_brownout",
+      "name": "test_trap3_05_brownout_recovery_restores_normal_relay_polarity",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_03_latency_spike_timeout_rolls_back_atomically",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap4_crc_backpressure_rollback",
+      "name": "test_trap4_05_clean_recovery_after_cooldown_expires",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_01_steady_one_phase_charging",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_03_safe_3p_to_1p_transition_no_weld",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_04_contact_bounce_interlock_extends_wait",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    },
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_trap5_phase_switch_deadtime",
+      "name": "test_trap5_05_ev_disconnect_opens_relay_and_zeros_power",
+      "status": "ERROR",
+      "message": "failed on setup with \"ModuleNotFoundError: No module named 'sehg_core.domain'\"\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:37: in sehg_env\n    pkg = _load_target_package()\n          ^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\conftest.py:32: in _load_target_package\n    return importlib.import_module(\"sehg_core\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_"
+    }
+  ],
+  "pytest_stdout_tail": "7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_01_one_or_two_crc_errors_absorbed_no_backpressure\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_02_three_consecutive_crc_errors_trigger_backpressure_and_cooldown\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_03_latency_spike_timeout_rolls_back_atomically\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_04_throttled_blocks_upward_ramp_allows_downward_shedding\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap4_crc_backpressure_rollback.py::test_trap4_05_clean_recovery_after_cooldown_expires\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_01_steady_one_phase_charging\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_02_safe_1p_to_3p_transition_enforces_3000ms_dead_time\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_03_safe_3p_to_1p_transition_no_weld\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_04_contact_bounce_interlock_extends_wait\nERROR ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_trap5_phase_switch_deadtime.py::test_trap5_05_ev_disconnect_opens_relay_and_zeros_power\n30 errors in 1.04s\n",
+  "pytest_stderr_tail": ""
+}

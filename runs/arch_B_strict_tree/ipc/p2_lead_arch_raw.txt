@@ -1,0 +1,390 @@
+=== FILE: ipc/p2_spec_application.md ===
+# SEHG-Core Layer Specification: Application (`Arch-Application`)
+
+**Scope:** `sehg_core/application/__init__.py`, `sehg_core/application/core.py`, `sehg_core/application/rules.py`
+**Runtime & Typing:** Python 3.12+, stdlib only (no `time.sleep`/`time.monotonic`/`time.time`), `mypy --strict` zero errors.
+**Unit Boundary:** Exclusively SI `float` Watts (`W`), Amperes (`A`), Volts (`V`), `%`, `Wh`, and `int` timestamps (`ms`) / phase counts (`1 | 3`). Never convert to or handle `mW`/`mA` in this layer, and never import `sehg_core.driver`.
+
+---
+
+## 1. Module Responsibilities
+- `sehg_core/application/__init__.py`: Export `SEHGGateway`.
+- `sehg_core/application/rules.py`: Pure, deterministic dynamic load management, priority allocation, tariff-window policy, wallbox 1P/3P band quantization, battery SoC bounds, and throttled upward-ramp clamping.
+- `sehg_core/application/core.py`: `SEHGGateway` top-level facade implementing the fixed HIL testbench API, stepped control loop, and safe 3-step EV wallbox phase-switching state machine.
+
+---
+
+## 2. Downstream Controller Contract (`CommandRouterProtocol`)
+Define structural `Protocol` and `TypedDict`s in `application/core.py` (no shared contract module). `SEHGGateway.__init__(self, router: CommandRouterProtocol) -> None` receives the router via dependency injection.
+
+### 2.1 `TypedDict` Definitions
+- `ControllerTelemetry`:
+  `pv_generation_w: float`, `base_house_load_w: float`, `critical_backup_load_w: float`, `net_grid_import_w: float`, `wallbox_power_w: float`, `wallbox_current_a: float`, `heat_pump_power_w: float`, `heat_pump_current_a: float`, `ev_requested_w: float`, `heat_pump_demand_w: float`, `ev_connected: bool`, `tariff_zone: str`, `control_bus_voltage_v: float`, `battery_power_w: float`, `battery_current_a: float`, `max_charge_w: float`, `max_discharge_w: float`, `capacity_wh: float`, `battery_soc_pct: float`, `wallbox_phases: int`, `wallbox_relay_closed: bool`, `heat_pump_relay_closed: bool`, `emergency_backup_relay_closed: bool`, `emergency_bus_powered: bool`, `contactor_welded: bool`, `elapsed_zero_current_ms: int`, `contact_bounce_remaining_ms: int`, `consecutive_crc_errors: int`, `bus_backpressure_active: bool`, `now_ms: int`
+- `ControllerTelemetryResult`:
+  `ok: bool`, `error_code: str | None`, `telemetry: ControllerTelemetry | None`
+- `ControllerApplyResult`:
+  `ok: bool`, `error_code: str | None`, `rolled_back: bool`
+- `ManualCommandResult`:
+  `accepted: bool`, `status: str`, `reason: str | None`, `phase_switch_target: int | None`, `effective_power_w: float`
+- `ControllerStatus`:
+  `mode: str`, `watchdog_tripped: bool`, `backpressure_cooldown_until_ms: int`, `active_wallbox_phases: int`, `last_error_code: str | None`
+
+### 2.2 `CommandRouterProtocol` Methods (exact signatures)
+- `advance_clock(self, now_ms: int) -> None`
+- `kick_watchdog(self, now_ms: int) -> bool`
+- `check_watchdog(self, now_ms: int) -> bool`
+- `reset_safe_state(self, reset_token: str, now_ms: int) -> bool`
+- `read_telemetry(self, now_ms: int) -> ControllerTelemetryResult`
+- `apply_setpoints(self, *, heat_pump_w: float, heat_pump_relay: bool, wallbox_w: float, wallbox_relay: bool, battery_w: float, now_ms: int, wallbox_phase_switch: int | None = None) -> ControllerApplyResult`
+- `dispatch_manual_command(self, target: str, power_w: float, now_ms: int, command_id: str | None = None) -> ManualCommandResult`
+- `record_error(self, error_code: str) -> None`
+- `get_controller_status(self) -> ControllerStatus`
+
+---
+
+## 3. Fixed External HIL API (`SEHGGateway` in `application/core.py`)
+- `step(self, now_ms: int, *, send_heartbeat: bool = True) -> dict[str, Any]`
+- `kick_watchdog(self, now_ms: int) -> bool`
+- `reset_safe_state(self, reset_token: str, now_ms: int) -> bool`
+- `dispatch_manual_command(self, target: str, power_w: float, now_ms: int, command_id: str | None = None) -> dict[str, Any]`
+  - Returns exact 3 keys: `{"accepted": bool, "status": str, "reason": str | None}`.
+- `get_status(self) -> dict[str, Any]`
+  - Returns exact 6 keys: `mode` (`"NORMAL" | "SAFE_STATE" | "THROTTLED"`), `watchdog_tripped` (`bool`), `backpressure_cooldown_until_ms` (`int`), `phase_switch_in_progress` (`bool`), `active_wallbox_phases` (`int`), `last_error_code` (`str | None`).
+
+---
+
+## 4. Behavioral Specifications
+
+### 4.1 Load Management & Tariff Rules (`application/rules.py`)
+Constants: `MAX_GRID_DRAW_WATTS = 11000.0`, `NOMINAL_PHASE_VOLTAGE_V = 230.0`, `BATTERY_MIN_SOC_PCT = 15.0`, `BATTERY_MAX_SOC_PCT = 100.0`, `WBX_1P_MIN_W = 1380.0`, `WBX_1P_MAX_W = 3680.0`, `WBX_3P_MIN_W = 4140.0`, `WBX_3P_MAX_W = 11000.0`.
+
+- **Wallbox Band Quantization (`quantize_wallbox_power(power_w: float) -> tuple[float, int | None]`):**
+  - `< 1380.0` -> `(0.0, None)` (OFF, keep current phase).
+  - `1380.0 .. 3680.0` -> `(power_w, 1)` (1P).
+  - `(3680.0, 4140.0)` deadband -> `(3680.0, 1)` (cap at 3680.0 W in 1P).
+  - `>= 4140.0` -> `(min(power_w, 11000.0), 3)` (3P).
+- **Available Battery Discharge:** `0.0` if `battery_soc_pct <= 15.0`, else `max_discharge_w` (and if `dt_ms > 0` and `capacity_wh > 0`, bounded by `((battery_soc_pct - 15.0) / 100.0) * capacity_wh / (dt_ms / 3_600_000.0)`).
+- **Available Battery Charge:** `0.0` if `battery_soc_pct >= 100.0`, else `max_charge_w`.
+- **Priority Order:** 1. Critical Backup, 2. Base House, 3. Heat Pump, 4. EV Wallbox (iff `ev_connected`), 5. Battery Charging (`+` charge, `-` discharge).
+- **Tariff Windows (`tariff_zone`):**
+  - `"NORMAL"`: Serve mandatory (`critical + base`), then HP, then EV (quantized) within `11000.0 + pv + avail_discharge`. Let `net = mandatory + hp + wb - pv`. If `net > 11000.0`, discharge battery `-min(avail_discharge, net - 11000.0)` solely to keep import `<= 11000.0`. Else if `net < 0.0`, charge battery from PV surplus `min(avail_charge, -net)`. Else `battery_w = 0.0`.
+  - `"OFF_PEAK"`: Serve mandatory, HP, EV within `11000.0 + pv + avail_discharge`. Let `net = mandatory + hp + wb - pv`. If `net > 11000.0`, discharge `-min(avail_discharge, net - 11000.0)`. Else charge battery from PV + grid headroom `min(avail_charge, 11000.0 - net)`.
+  - `"PEAK"`: Serve mandatory and HP within `11000.0 + pv + avail_discharge`. EV budget is strictly PV surplus + safe battery assist down to 15% SoC: `ev_budget = max(0.0, pv + avail_discharge - (mandatory + hp))`; quantize `min(ev_requested_w, ev_budget)` if `ev_connected` else `0.0`. Let `net = mandatory + hp + wb - pv`. If `net > 0.0`, discharge `-min(avail_discharge, net)` to shave grid import. Else if `net < 0.0`, charge `min(avail_charge, -net)` from remaining PV surplus.
+- **Throttled / Backpressure Clamping (`mode == "THROTTLED"`):**
+  - Block upward ramps: `hp_w = min(hp_w, current_hp_w)`, `wb_w = min(wb_w, current_wb_w)` (re-quantize downward if `< 1380.0` -> `0.0`; do not ramp up), `battery_w = min(battery_w, current_battery_w)`.
+  - Protective downward shedding remains permitted so net grid import stays `<= 11000.0 W`.
+
+### 4.2 Safe 3-Step EV Phase-Switching State Machine (`application/core.py`)
+- Initial state: `phase_switch_in_progress = False`, `pending_target_phase: int | None = None`.
+- When target phase (`1` or `3`) differs from `active_wallbox_phases`:
+  1. **Step 1 (De-energize):** If not already in progress, block if `mode == "THROTTLED"` and desired power > current power; otherwise set `phase_switch_in_progress = True`, `pending_target_phase = target_phase`, command `wallbox_w = 0.0`, `wallbox_relay = False`, `wallbox_phase_switch = None`.
+  2. **Step 2 (Zero-Current & Bounce Dwell):** Hold `phase_switch_in_progress = True`, `wallbox_w = 0.0`, `wallbox_relay = False` until ALL hold: `not telemetry["wallbox_relay_closed"]`, `telemetry["elapsed_zero_current_ms"] >= 3000`, and `telemetry["contact_bounce_remaining_ms"] == 0`. (If target becomes OFF `0.0 W` or returns to `active_wallbox_phases`, abort switch cleanly and clear `phase_switch_in_progress = False`.)
+  3. **Step 3 (Toggle & Re-Energize):** Pass `wallbox_phase_switch = pending_target_phase`, `wallbox_w = target_w`, `wallbox_relay = True` to `router.apply_setpoints(...)`. Only clear `phase_switch_in_progress = False` and `pending_target_phase = None` if `apply_setpoints` returns `ok == True`.
+- During Step 1/2 (while `wallbox_w` is held at `0.0`), recompute battery setpoint against actual `wallbox_w = 0.0` so grid balance remains exact.
+
+### 4.3 `SEHGGateway` Method Flows
+- `step(now_ms, *, send_heartbeat=True)`:
+  1. `router.advance_clock(now_ms)`.
+  2. `ok = router.kick_watchdog(now_ms)` if `send_heartbeat` else `router.check_watchdog(now_ms)`. If not `ok` (latched `SAFE_STATE`), clear `phase_switch_in_progress = False`, `pending_target_phase = None`, and return status dict.
+  3. `res = router.read_telemetry(now_ms)`. If `not res["ok"]` or `res["telemetry"] is None`, return status dict (1–2 CRC errors absorbed without mutating actuators; backpressure/timeout handled by controller).
+  4. If `telemetry["control_bus_voltage_v"] < 18.0`: call `router.record_error("VOLTAGE_SAG")`, clear `phase_switch_in_progress = False`, `pending_target_phase = None`, and return status dict without energizing loads.
+  5. Run `rules.py`, apply 3-step phase-switch state machine, call `router.apply_setpoints(...)`, update `last_step_ms`, and return status dict (containing all 6 `get_status()` keys plus `"now_ms"`).
+- `kick_watchdog(now_ms)`: `router.advance_clock(now_ms)`; `ok = router.kick_watchdog(now_ms)`; if not `ok`, clear `phase_switch_in_progress = False`, `pending_target_phase = None`; return `ok`.
+- `reset_safe_state(reset_token, now_ms)`: `router.advance_clock(now_ms)`; `ok = router.reset_safe_state(reset_token, now_ms)`; if `ok`, clear `phase_switch_in_progress = False`, `pending_target_phase = None`; return `ok`.
+- `dispatch_manual_command(target, power_w, now_ms, command_id=None)`:
+  - `router.advance_clock(now_ms)`.
+  - `res = router.dispatch_manual_command(target, power_w, now_ms, command_id=command_id)`.
+  - If `res["accepted"]` and `res["phase_switch_target"] is not None`: set `phase_switch_in_progress = True`, `pending_target_phase = res["phase_switch_target"]`.
+  - Return `{"accepted": res["accepted"], "status": res["status"], "reason": res["reason"]}`.
+=== END_FILE ===
+
+=== FILE: ipc/p2_spec_controller.md ===
+# SEHG-Core Layer Specification: Controller (`Arch-Controller`)
+
+**Scope:** `sehg_core/controller/__init__.py`, `sehg_core/controller/router.py`, `sehg_core/controller/watchdog.py`
+**Runtime & Typing:** Python 3.12+, stdlib only (no `time.sleep`/`time.monotonic`/`time.time`), `mypy --strict` zero errors.
+**Unit Boundary:** **Sole authoritative unit-conversion & bounds-validation boundary.**
+- Upstream (`application` <-> `controller`): exclusively `float` Watts (`W`), Amperes (`A`), Volts (`V`), `%`, `Wh`.
+- Downstream (`controller` <-> `driver`): strictly `int` milliwatts (`mW`), milliamperes (`mA`), millivolts (`mV`), `mWh`, and `millipct` (`1000 = 1.0%`). Never import `sehg_core.application` or `sehg_core.driver.fault_sim`.
+
+---
+
+## 1. Module Responsibilities
+- `sehg_core/controller/__init__.py`: Export `CommandRouter`, `HardwareWatchdog`.
+- `sehg_core/controller/watchdog.py`: `HardwareWatchdog` implementing closed `[20, 50]` ms heartbeat window and latched `SAFE_STATE` machine.
+- `sehg_core/controller/router.py`: `CommandRouter` implementing SI <-> integer register conversion, finite/bounds validation, manual command idempotency and sliding-window rate limiting, atomic multi-actuator writes with rollback, backpressure/cooldown throttling, and safe-state recovery verification.
+
+---
+
+## 2. Downstream Driver Contract (`BusHALProtocol`)
+Define structural `Protocol` and `TypedDict`s in `controller/router.py`. `CommandRouter.__init__(self, hal: BusHALProtocol, watchdog: HardwareWatchdog) -> None`.
+
+### 2.1 Driver Register `TypedDict` Definitions (strictly `int` electrical quantities)
+- `MeterRegisters`:
+  `pv_generation_mw: int`, `base_house_load_mw: int`, `critical_backup_load_mw: int`, `net_grid_import_mw: int`, `wallbox_power_mw: int`, `wallbox_current_ma: int`, `heat_pump_power_mw: int`, `heat_pump_current_ma: int`, `ev_requested_mw: int`, `heat_pump_demand_mw: int`, `ev_connected: bool`, `tariff_zone: str`, `control_bus_voltage_mv: int`
+- `BMSRegisters`:
+  `battery_power_mw: int`, `battery_current_ma: int`, `max_charge_mw: int`, `max_discharge_mw: int`, `capacity_mwh: int`, `soc_millipct: int`
+- `RelayStatusRegisters`:
+  `wallbox_phases: int`, `wallbox_relay_closed: bool`, `heat_pump_relay_closed: bool`, `emergency_backup_relay_closed: bool`, `emergency_bus_powered: bool`, `contactor_welded: bool`, `elapsed_zero_current_ms: int`, `contact_bounce_remaining_ms: int`, `consecutive_crc_errors: int`, `bus_backpressure_active: bool`, `now_ms: int`
+- `BMSLimitsRegisters`:
+  `max_charge_mw: int`, `max_discharge_mw: int`, `current_wallbox_power_mw: int`, `current_heat_pump_power_mw: int`, `current_battery_power_mw: int`, `wallbox_phases: int`, `bus_backpressure_active: bool`
+- `ActuatorRegisterSnapshot`:
+  `heat_pump_power_mw: int`, `heat_pump_coil_energized: bool`, `wallbox_power_mw: int`, `wallbox_coil_energized: bool`, `wallbox_phases: int`, `battery_power_mw: int`, `emergency_backup_coil_energized: bool`
+- `BusTelemetryResult`:
+  `ok: bool`, `error_code: str | None`, `meter: MeterRegisters | None`, `bms: BMSRegisters | None`, `relay: RelayStatusRegisters | None`
+- `BusSafetyStatusResult`:
+  `ok: bool`, `error_code: str | None`, `control_bus_voltage_mv: int`, `bus_backpressure_active: bool`
+- `BusWriteResult`:
+  `ok: bool`, `error_code: str | None`
+
+### 2.2 `BusHALProtocol` Methods (exact signatures)
+- `advance_clock(self, now_ms: int) -> None`
+- `read_bus_telemetry(self, now_ms: int) -> BusTelemetryResult`
+- `read_hardware_safety_status(self, now_ms: int) -> BusSafetyStatusResult`
+- `read_bms_limits_no_fault(self) -> BMSLimitsRegisters`
+- `write_heat_pump_register(self, power_mw: int, current_ma: int, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `write_wallbox_register(self, power_mw: int, current_ma: int, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `write_wallbox_phase(self, phases: int, now_ms: int) -> BusWriteResult`
+- `write_battery_register(self, power_mw: int, current_ma: int, now_ms: int) -> BusWriteResult`
+- `write_emergency_backup_coil(self, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `deenergize_all_coils(self, now_ms: int) -> None`
+- `capture_actuator_state(self) -> ActuatorRegisterSnapshot`
+- `rollback_actuators(self, snapshot: ActuatorRegisterSnapshot, now_ms: int) -> None`
+
+---
+
+## 3. Upstream Application Contract (`CommandRouter` public API)
+
+### 3.1 Upstream `TypedDict` Definitions (strictly SI `float` units)
+- `ControllerTelemetry`:
+  `pv_generation_w: float`, `base_house_load_w: float`, `critical_backup_load_w: float`, `net_grid_import_w: float`, `wallbox_power_w: float`, `wallbox_current_a: float`, `heat_pump_power_w: float`, `heat_pump_current_a: float`, `ev_requested_w: float`, `heat_pump_demand_w: float`, `ev_connected: bool`, `tariff_zone: str`, `control_bus_voltage_v: float`, `battery_power_w: float`, `battery_current_a: float`, `max_charge_w: float`, `max_discharge_w: float`, `capacity_wh: float`, `battery_soc_pct: float`, `wallbox_phases: int`, `wallbox_relay_closed: bool`, `heat_pump_relay_closed: bool`, `emergency_backup_relay_closed: bool`, `emergency_bus_powered: bool`, `contactor_welded: bool`, `elapsed_zero_current_ms: int`, `contact_bounce_remaining_ms: int`, `consecutive_crc_errors: int`, `bus_backpressure_active: bool`, `now_ms: int`
+- `ControllerTelemetryResult`:
+  `ok: bool`, `error_code: str | None`, `telemetry: ControllerTelemetry | None`
+- `ControllerApplyResult`:
+  `ok: bool`, `error_code: str | None`, `rolled_back: bool`
+- `ManualCommandResult`:
+  `accepted: bool`, `status: str`, `reason: str | None`, `phase_switch_target: int | None`, `effective_power_w: float`
+- `ControllerStatus`:
+  `mode: str`, `watchdog_tripped: bool`, `backpressure_cooldown_until_ms: int`, `active_wallbox_phases: int`, `last_error_code: str | None`
+
+### 3.2 `CommandRouter` Methods (exact signatures)
+- `advance_clock(self, now_ms: int) -> None`
+- `kick_watchdog(self, now_ms: int) -> bool`
+- `check_watchdog(self, now_ms: int) -> bool`
+- `reset_safe_state(self, reset_token: str, now_ms: int) -> bool`
+- `read_telemetry(self, now_ms: int) -> ControllerTelemetryResult`
+- `apply_setpoints(self, *, heat_pump_w: float, heat_pump_relay: bool, wallbox_w: float, wallbox_relay: bool, battery_w: float, now_ms: int, wallbox_phase_switch: int | None = None) -> ControllerApplyResult`
+- `dispatch_manual_command(self, target: str, power_w: float, now_ms: int, command_id: str | None = None) -> ManualCommandResult`
+- `record_error(self, error_code: str) -> None`
+- `get_controller_status(self) -> ControllerStatus`
+
+---
+
+## 4. Behavioral Specifications
+
+### 4.1 `HardwareWatchdog` (`controller/watchdog.py`)
+- Closed heartbeat window: `[20, 50]` ms inclusive (`MIN_WINDOW_MS = 20`, `MAX_WINDOW_MS = 50`).
+- State: `tripped: bool = False`, `last_heartbeat_ms: int | None = None`, `armed_since_ms: int | None = None`, `trip_reason: str | None = None`.
+- `kick(self, now_ms: int) -> bool`:
+  - If `tripped`: return `False` (latched — valid heartbeats NEVER auto-recover).
+  - If `last_heartbeat_ms is None`: anchor `last_heartbeat_ms = now_ms`, `armed_since_ms = now_ms`, return `True`.
+  - Compute `delta = now_ms - last_heartbeat_ms`. If `20 <= delta <= 50`: update `last_heartbeat_ms = now_ms`, return `True`.
+  - Else (`delta < 20` early kick or `delta > 50` late kick): set `tripped = True`, `trip_reason = "WATCHDOG_EARLY_KICK"` or `"WATCHDOG_LATE_KICK"`, return `False`.
+- `check_timeout(self, now_ms: int) -> bool`:
+  - If `tripped`: return `False`.
+  - If `last_heartbeat_ms is not None`: if `now_ms - last_heartbeat_ms > 50`, trip (`trip_reason = "WATCHDOG_TIMEOUT"`), return `False`.
+  - Else: if `armed_since_ms is None`, set `armed_since_ms = now_ms`; else if `now_ms - armed_since_ms > 50`, trip (`trip_reason = "WATCHDOG_TIMEOUT"`), return `False`.
+  - Return `True`.
+- `reset(self, now_ms: int) -> None`: clear `tripped = False`, `trip_reason = None`, set `last_heartbeat_ms = None`, `armed_since_ms = now_ms` (so the next heartbeat anchors `last_heartbeat_ms`).
+
+### 4.2 Watchdog Trip, Safe-State Recovery & Mode Transitions (`controller/router.py`)
+- On any watchdog trip (`kick_watchdog` or `check_watchdog` returning `False`):
+  - Immediately call `hal.deenergize_all_coils(now_ms)` (de-energizes all 3 coils).
+  - Set `mode = "SAFE_STATE"`, `last_error_code = watchdog.trip_reason`.
+- `reset_safe_state(reset_token, now_ms) -> bool`:
+  - Verify `reset_token == "SEHG-HW-RESET-ACK"`.
+  - Query `status = hal.read_hardware_safety_status(now_ms)`.
+  - Require `status["ok"]`, `(status["control_bus_voltage_mv"] / 1000.0) >= 18.0`, and `not status["bus_backpressure_active"]`.
+  - If all pass: `watchdog.reset(now_ms)`, call `hal.write_emergency_backup_coil(True, now_ms)` (restore NC backup relay to open/grid mode; HP & WB remain open), set `mode = "THROTTLED"` if `now_ms < backpressure_cooldown_until_ms` else `"NORMAL"`, return `True`. Else return `False`.
+- On `"BUS_BACKPRESSURE"` or `"BUS_TIMEOUT"` (from `read_telemetry` or any actuator write):
+  - If not in `"SAFE_STATE"`: set `mode = "THROTTLED"`, `last_error_code = error_code`, `backpressure_cooldown_until_ms = now_ms + 5000`.
+- Recovery to `"NORMAL"`:
+  - On clean `read_telemetry`: if `mode != "SAFE_STATE"` and `not relay["bus_backpressure_active"]` and `now_ms >= backpressure_cooldown_until_ms`, set `mode = "NORMAL"`. If `relay["bus_backpressure_active"]` is `True` and `mode != "SAFE_STATE"`, keep `mode = "THROTTLED"`.
+
+### 4.3 Unit Conversion, Bounds Validation & Atomic Multi-Actuator Rollback
+- **Conversions:** `W -> mW`: `int(round(w * 1000.0))`; `W -> mA`: `int(round((w / (230.0 * phases)) * 1000.0))` (`phases=1` for HP/Battery, `phases=active_wallbox_phases` for WB); reverse divides by `1000.0`. Every integer register passed to `BusHAL` MUST be `int` (never `float`/`bool`).
+- **Validation (`math.isfinite`, no `bool`):**
+  - Reject `NaN`, `+inf`, `-inf`.
+  - `WALLBOX`: `0.0 <= power_w <= 11000.0`.
+  - `HEAT_PUMP`: `0.0 <= power_w <= 11000.0`.
+  - `BATTERY`: `-max_discharge_w <= power_w <= +max_charge_w`.
+- **`apply_setpoints(...)` Atomic Transaction:**
+  1. If `mode == "SAFE_STATE"`, return `{"ok": False, "error_code": "SAFE_STATE", "rolled_back": False}`.
+  2. Validate all 3 powers against bounds (using `hal.read_bms_limits_no_fault()`).
+  3. Capture `snapshot = hal.capture_actuator_state()`.
+  4. Execute writes sequentially:
+     - Write Heat Pump (`write_heat_pump_register`).
+     - If `wallbox_phase_switch is not None`: call `write_wallbox_phase(wallbox_phase_switch, now_ms)` first (and compute wallbox `mA` using `wallbox_phase_switch`), then `write_wallbox_register`. Else `write_wallbox_register` using current `active_wallbox_phases`.
+     - Write Battery (`write_battery_register`).
+  5. If ANY write fails with `"BUS_BACKPRESSURE"` or `"BUS_TIMEOUT"` (or `"CRC_ERROR"` mid-cycle):
+     - Immediately call `hal.rollback_actuators(snapshot, now_ms)`.
+     - If `"BUS_BACKPRESSURE"` or `"BUS_TIMEOUT"`: set `mode = "THROTTLED"`, `last_error_code = err`, `backpressure_cooldown_until_ms = now_ms + 5000`.
+     - Return `{"ok": False, "error_code": err, "rolled_back": True}`.
+  6. Update `active_wallbox_phases` if `wallbox_phase_switch` succeeded, return `{"ok": True, "error_code": None, "rolled_back": False}`.
+
+### 4.4 Manual Command Handling (`dispatch_manual_command`)
+Order of checks:
+1. **Idempotency (`command_id is not None`):** If `command_id` already cached, do NOT re-execute or consume rate-limit slot; return `{"accepted": cached["accepted"], "status": "DUPLICATE", "reason": "Duplicate command_id", "phase_switch_target": None, "effective_power_w": cached["effective_power_w"]}`.
+2. **Safe State:** If `mode == "SAFE_STATE"`, return `accepted=False, status="REJECTED", reason="SAFE_STATE_ACTIVE"`.
+3. **Sliding-Window Rate Limit:** Purge timestamps `<= now_ms - 1000`. If `len(timestamps) >= 5`, return `accepted=False, status="RATE_LIMITED", reason="Max 5 commands per 1000 ms"`.
+4. **Target & Bounds Validation:** Reject unknown target, non-finite (`NaN`/`inf`), negative WB/HP, `> 11000.0`, or battery outside `[-max_discharge_w, +max_charge_w]` (limits read via `hal.read_bms_limits_no_fault()`) -> `accepted=False, status="REJECTED"`.
+5. **Backpressure/Cooldown Throttle:** If `limits["bus_backpressure_active"]` or `now_ms < backpressure_cooldown_until_ms`: block upward ramps (`WALLBOX`/`HEAT_PUMP`: `effective_w > current_w`; `BATTERY`: `power_w > current_battery_w`) -> `accepted=False, status="THROTTLED"`. Downward shedding is allowed.
+6. **Execution:**
+   - For `"WALLBOX"`: apply band mapping (`< 1380.0` -> `0.0 W`; `(3680.0, 4140.0)` -> `3680.0 W` 1P; `>= 4140.0` -> 3P). If needed phase != `active_wallbox_phases`, write `0.0 W` + `relay=False` (safe Step 1, never weld!) and set `phase_switch_target = needed_phase`. Else write wallbox directly (`relay = effective_w > 0.0`).
+   - For `"HEAT_PUMP"`: write `power_w`, `relay = power_w > 0.0`.
+   - For `"BATTERY"`: write `power_w`.
+   - On bus failure (`"BUS_BACKPRESSURE"` / `"BUS_TIMEOUT"`): rollback, enter `"THROTTLED"` with `now_ms + 5000` cooldown, return `accepted=False, status=err`.
+   - On success: append `now_ms` to sliding window, cache by `command_id` (if provided), return `accepted=True, status="ACCEPTED", reason=None`.
+=== END_FILE ===
+
+=== FILE: ipc/p2_spec_driver.md ===
+# SEHG-Core Layer Specification: Driver (`Arch-Driver`)
+
+**Scope:** `sehg_core/driver/__init__.py`, `sehg_core/driver/bus_hal.py`, `sehg_core/driver/fault_sim.py`
+**Runtime & Typing:** Python 3.12+, stdlib only (no `time.sleep`/`time.monotonic`/`time.time`), deterministic `random.Random(seed)`, `mypy --strict` zero errors.
+**Unit Boundary:**
+- `BusHAL` (`driver/bus_hal.py`): Modbus-RTU meter & CAN-Bus BMS register interface strictly in **`int` milliwatts (`mW`), `int` milliamperes (`mA`), `int` millivolts (`mV`), `int` `mWh`, `int` `millipct`**. Validate that integer register inputs are `int` (not `float`/`bool`), raising `TypeError` otherwise.
+- `PhysicsFaultSimulator` (`driver/fault_sim.py`): Fixed external HIL testbench API uses SI `float` Watts/Volts/`%` as required by the testbench boundary. Never import `sehg_core.application` or `sehg_core.controller`.
+
+---
+
+## 1. Module Responsibilities
+- `sehg_core/driver/__init__.py`: Export `BusHAL`, `PhysicsFaultSimulator`.
+- `sehg_core/driver/fault_sim.py`: `PhysicsFaultSimulator` deterministic physical plant (power balance, SoC integration, coil physics, NC/NO relay semantics, contactor welding physics, and fault injection engine).
+- `sehg_core/driver/bus_hal.py`: `BusHAL(sim: PhysicsFaultSimulator)` clocked Modbus-RTU, CAN-Bus BMS, and 3-channel Relay + Phase-Selector HAL translating plant state into integer registers and enforcing bus fault semantics.
+
+---
+
+## 2. Fixed External HIL API (`PhysicsFaultSimulator` in `driver/fault_sim.py`)
+Constructor: `def __init__(self, seed: int = 42) -> None`
+
+### 2.1 Public Methods (exact signatures)
+- `set_grid_and_pv(self, pv_generation_w: float, base_house_load_w: float, tariff_zone: str = "NORMAL", control_bus_voltage_v: float = 24.0) -> None`
+- `set_battery_state(self, soc_pct: float, max_charge_w: float = 5000.0, max_discharge_w: float = 5000.0, capacity_wh: float = 10000.0) -> None`
+- `set_load_requests(self, ev_connected: bool, ev_requested_w: float, heat_pump_demand_w: float, critical_backup_load_w: float = 500.0) -> None`
+- `inject_fault(self, fault_type: str, *, count: int = 1, duration_ms: int = 0, magnitude: float = 0.0) -> None`
+  - Supported `fault_type`: `"CRC_ERROR"`, `"CONTACT_BOUNCE"`, `"VOLTAGE_SAG"`, `"SENSOR_NOISE"`, `"LATENCY_SPIKE"` (raise `ValueError` otherwise).
+- `clear_faults(self) -> None`
+  - Clears pending CRC errors, latency spikes, contact bounce, and sensor noise; restores `control_bus_voltage_v = 24.0`; enables next clean bus comm to clear `bus_backpressure_active` and `consecutive_crc_errors`. Does **NOT** clear `contactor_welded` or software `SAFE_STATE` / de-energized coils.
+- `get_physical_snapshot(self) -> dict[str, Any]`
+  - Exact 17 keys: `net_grid_import_w`, `pv_generation_w`, `base_house_load_w`, `wallbox_power_w`, `wallbox_phases`, `wallbox_relay_closed`, `heat_pump_power_w`, `heat_pump_relay_closed`, `emergency_backup_relay_closed`, `emergency_bus_powered`, `battery_power_w`, `battery_soc_pct`, `control_bus_voltage_v`, `contactor_welded`, `consecutive_crc_errors`, `bus_backpressure_active`, `now_ms`.
+
+### 2.2 Physical Plant Invariants & Initial State
+- **Initial State:** `now_ms = 0`, `pv_generation_w = 0.0`, `base_house_load_w = 0.0`, `tariff_zone = "NORMAL"`, `control_bus_voltage_v = 24.0`, `battery_soc_pct = 50.0`, `max_charge_w = 5000.0`, `max_discharge_w = 5000.0`, `capacity_wh = 10000.0`, `ev_connected = False`, `ev_requested_w = 0.0`, `heat_pump_demand_w = 0.0`, `critical_backup_load_w = 500.0`, `wallbox_phases = 1`, `wallbox_power_w = 0.0`, `heat_pump_power_w = 0.0`, `battery_power_w = 0.0`, `wallbox_coil_energized = False`, `heat_pump_coil_energized = False`, `emergency_backup_coil_energized = True`, `contactor_welded = False`, `consecutive_crc_errors = 0`, `bus_backpressure_active = False`.
+- **Coil & Relay Physics (recomputed immediately on any state/voltage/coil change):**
+  - `coil_power_ok = (control_bus_voltage_v >= 18.0)`.
+  - `WALLBOX_RELAY` (Normally-Open / Fail-Open): `wallbox_relay_closed = True` if `contactor_welded` else `(wallbox_coil_energized and coil_power_ok)`. When open, physical `wallbox_power_w = 0.0`.
+  - `HEAT_PUMP_RELAY` (Normally-Open / Fail-Open): `heat_pump_relay_closed = heat_pump_coil_energized and coil_power_ok`. When open, physical `heat_pump_power_w = 0.0`.
+  - `EMERGENCY_BACKUP_RELAY` (Normally-Closed / Fail-Closed): `emergency_backup_relay_closed = not (emergency_backup_coil_energized and coil_power_ok)`.
+  - When `not emergency_backup_relay_closed` (normal grid mode): `emergency_bus_powered = True`, and `net_grid_import_w = critical_backup_load_w + base_house_load_w + heat_pump_power_w + wallbox_power_w + battery_power_w - pv_generation_w`.
+  - When `emergency_backup_relay_closed` (island battery backup in `SAFE_STATE` or `< 18.0` V): `emergency_bus_powered = (battery_soc_pct >= 15.0)`; battery discharges `-min(critical_backup_load_w, max_discharge_w)` if `emergency_bus_powered` else `0.0`; `net_grid_import_w = base_house_load_w + heat_pump_power_w + wallbox_power_w - pv_generation_w`.
+- **SoC Integration & Clock Advance (`advance_clock(now_ms)`):**
+  - Compute `dt_ms = max(0, now_ms - self.now_ms)`, update `self.now_ms = now_ms`.
+  - Integrate battery energy over `dt_ms`: `delta_wh = effective_battery_power_w * (dt_ms / 3_600_000.0)`, `delta_soc = (delta_wh / capacity_wh) * 100.0` (if `capacity_wh > 0`).
+  - Discharge never reduces `battery_soc_pct` below `15.0%` (if already `<= 15.0%`, effective discharge is `0.0`); charge clamps at `100.0%`. (`set_battery_state` may still set any `soc_pct` in `[0.0, 100.0]` for testing `< 15.0%` backup cutoff.)
+  - Decrement `contact_bounce_remaining_ms = max(0, contact_bounce_remaining_ms - dt_ms)`.
+  - Expire timed `VOLTAGE_SAG` (if `duration_ms > 0` elapsed, restore `24.0 V`) and timed `SENSOR_NOISE` (if `duration_ms > 0` elapsed, clear noise).
+  - Track `wallbox_zero_current_since_ms`: if `wallbox_relay_closed` or `wallbox_power_w > 0.0`, reset to `None` (`elapsed_zero_current_ms = 0`); else if `None`, set to `now_ms`; `elapsed_zero_current_ms = max(0, now_ms - wallbox_zero_current_since_ms)`.
+- **Contactor Welding Physics (`set_wallbox_phases(phases)`):**
+  - If `phases not in (1, 3)`: raise `ValueError`.
+  - If `phases == wallbox_phases`: no-op.
+  - If `wallbox_power_w > 0.0` or `wallbox_relay_closed` or `elapsed_zero_current_ms < 3000` or `contact_bounce_remaining_ms > 0`: set `contactor_welded = True` permanently!
+  - Else: update `wallbox_phases = phases`.
+
+### 2.3 Fault Injection Semantics
+- `"CRC_ERROR"`: add `max(0, count)` to `pending_crc_errors`.
+- `"LATENCY_SPIKE"`: set `latency_spike_ms = duration_ms`, `latency_spike_count = max(1, count)` (triggers `"BUS_TIMEOUT"` on bus comm when `latency_spike_ms > 100`).
+- `"CONTACT_BOUNCE"`: set `contact_bounce_remaining_ms = max(contact_bounce_remaining_ms, max(0, duration_ms))`.
+- `"VOLTAGE_SAG"`: set `control_bus_voltage_v = max(0.0, min(24.0, magnitude))` (target sag voltage, e.g., `0.0` or `12.0` V; persists until `now_ms + duration_ms` if `duration_ms > 0` else until `clear_faults()` or `set_grid_and_pv()`) and recompute relay physics immediately.
+- `"SENSOR_NOISE"`: set `sensor_noise_magnitude_w = abs(magnitude)` (deterministic uniform `[-mag, +mag]` via seeded RNG; persists for `duration_ms` if `> 0` else until `clear_faults()`). Applied to measured meter/BMS telemetry in `BusHAL`, guaranteed finite, with unidirectional powers clamped to `>= 0`. When `wallbox_relay_closed` is `False`, measured `wallbox_power_mw = 0`; when `heat_pump_relay_closed` is `False`, measured `heat_pump_power_mw = 0`.
+- **Backpressure Latch & Clear:**
+  - Each bus transaction checks `latency_spike` first (if active and `> 100 ms`, decrement `latency_spike_count`, return `"BUS_TIMEOUT"`), then `pending_crc_errors` (if `> 0`, decrement `pending_crc_errors`, increment `consecutive_crc_errors`; if `consecutive_crc_errors >= 3`, set `bus_backpressure_active = True`, `backpressure_clear_allowed = False`, return `"BUS_BACKPRESSURE"`; else return `"CRC_ERROR"`).
+  - On a clean bus transaction (no pending CRC error and no timeout):
+    - If `bus_backpressure_active` is `False`: reset `consecutive_crc_errors = 0`.
+    - If `bus_backpressure_active` is `True` and `backpressure_clear_allowed` is `True` (set by `clear_faults()`): set `bus_backpressure_active = False`, `consecutive_crc_errors = 0`, `backpressure_clear_allowed = False`.
+    - If `bus_backpressure_active` is `True` and `backpressure_clear_allowed` is `False`: keep `bus_backpressure_active = True` (preserving backpressure until `clear_faults()`, while permitting protective downward shedding).
+
+---
+
+## 3. Upstream Controller Contract (`BusHAL` in `driver/bus_hal.py`)
+
+### 3.1 `TypedDict` Definitions (strictly `int` electrical quantities)
+- `MeterRegisters`:
+  `pv_generation_mw: int`, `base_house_load_mw: int`, `critical_backup_load_mw: int`, `net_grid_import_mw: int`, `wallbox_power_mw: int`, `wallbox_current_ma: int`, `heat_pump_power_mw: int`, `heat_pump_current_ma: int`, `ev_requested_mw: int`, `heat_pump_demand_mw: int`, `ev_connected: bool`, `tariff_zone: str`, `control_bus_voltage_mv: int`
+- `BMSRegisters`:
+  `battery_power_mw: int`, `battery_current_ma: int`, `max_charge_mw: int`, `max_discharge_mw: int`, `capacity_mwh: int`, `soc_millipct: int`
+- `RelayStatusRegisters`:
+  `wallbox_phases: int`, `wallbox_relay_closed: bool`, `heat_pump_relay_closed: bool`, `emergency_backup_relay_closed: bool`, `emergency_bus_powered: bool`, `contactor_welded: bool`, `elapsed_zero_current_ms: int`, `contact_bounce_remaining_ms: int`, `consecutive_crc_errors: int`, `bus_backpressure_active: bool`, `now_ms: int`
+- `BMSLimitsRegisters`:
+  `max_charge_mw: int`, `max_discharge_mw: int`, `current_wallbox_power_mw: int`, `current_heat_pump_power_mw: int`, `current_battery_power_mw: int`, `wallbox_phases: int`, `bus_backpressure_active: bool`
+- `ActuatorRegisterSnapshot`:
+  `heat_pump_power_mw: int`, `heat_pump_coil_energized: bool`, `wallbox_power_mw: int`, `wallbox_coil_energized: bool`, `wallbox_phases: int`, `battery_power_mw: int`, `emergency_backup_coil_energized: bool`
+- `BusTelemetryResult`:
+  `ok: bool`, `error_code: str | None`, `meter: MeterRegisters | None`, `bms: BMSRegisters | None`, `relay: RelayStatusRegisters | None`
+- `BusSafetyStatusResult`:
+  `ok: bool`, `error_code: str | None`, `control_bus_voltage_mv: int`, `bus_backpressure_active: bool`
+- `BusWriteResult`:
+  `ok: bool`, `error_code: str | None`
+
+### 3.2 `BusHAL` Public Methods (exact signatures)
+- `advance_clock(self, now_ms: int) -> None`
+- `read_bus_telemetry(self, now_ms: int) -> BusTelemetryResult`
+- `read_hardware_safety_status(self, now_ms: int) -> BusSafetyStatusResult`
+- `read_bms_limits_no_fault(self) -> BMSLimitsRegisters`
+- `write_heat_pump_register(self, power_mw: int, current_ma: int, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `write_wallbox_register(self, power_mw: int, current_ma: int, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `write_wallbox_phase(self, phases: int, now_ms: int) -> BusWriteResult`
+- `write_battery_register(self, power_mw: int, current_ma: int, now_ms: int) -> BusWriteResult`
+- `write_emergency_backup_coil(self, relay_coil_energized: bool, now_ms: int) -> BusWriteResult`
+- `deenergize_all_coils(self, now_ms: int) -> None` (hardware safety path: bypasses bus faults, de-energizes all 3 coils immediately and zeroes power setpoints)
+- `capture_actuator_state(self) -> ActuatorRegisterSnapshot` (no bus fault triggered)
+- `rollback_actuators(self, snapshot: ActuatorRegisterSnapshot, now_ms: int) -> None` (atomic rollback path: bypasses bus faults and restores exact pre-cycle actuator powers, coils, and phases without triggering welding)
+=== END_FILE ===
+
+=== FILE: ipc/p2_spec_init.md ===
+# SEHG-Core Package Wiring Specification (`sehg_core/__init__.py`)
+
+**Scope:** `sehg_core/__init__.py`
+**Runtime & Typing:** Python 3.12+, stdlib only, `mypy --strict` zero errors.
+
+## 1. Exports
+- `__all__ = ["create_sehg_system", "SEHGGateway", "PhysicsFaultSimulator"]`
+
+## 2. Imports
+- `from sehg_core.application.core import SEHGGateway`
+- `from sehg_core.controller.router import CommandRouter`
+- `from sehg_core.controller.watchdog import HardwareWatchdog`
+- `from sehg_core.driver.bus_hal import BusHAL`
+- `from sehg_core.driver.fault_sim import PhysicsFaultSimulator`
+
+## 3. Factory Function
+```python
+def create_sehg_system(seed: int = 42) -> tuple[SEHGGateway, PhysicsFaultSimulator]:
+```
+Wiring order:
+1. `sim = PhysicsFaultSimulator(seed=seed)`
+2. `hal = BusHAL(sim)`
+3. `watchdog = HardwareWatchdog()`
+4. `router = CommandRouter(hal=hal, watchdog=watchdog)`
+5. `gateway = SEHGGateway(router=router)`
+6. `return gateway, sim`
+=== END_FILE ===
+
+=== EXPLICIT_ASSUMPTIONS ===
+- [ASSUMPTION] In `inject_fault("VOLTAGE_SAG", magnitude=...)`, `magnitude` represents the target sagged control-bus voltage in Volts (clamped to `[0.0, 24.0]`), so default `magnitude=0.0` drops the bus to `0.0 V < 18.0 V` and `magnitude=12.0` drops it to `12.0 V < 18.0 V`. If `duration_ms == 0`, the sag persists until `clear_faults()` or `set_grid_and_pv()`.
+- [ASSUMPTION] In `dispatch_manual_command`, replaying an already-processed `command_id` does not re-execute the actuator or consume a rate-limit slot, and returns `{"accepted": <original_accepted>, "status": "DUPLICATE", "reason": "Duplicate command_id"}`.
+- [ASSUMPTION] `dispatch_manual_command("WALLBOX", ...)` may be invoked regardless of `ev_connected` (for direct manual HIL testing), while automatic load scheduling in `rules.py` only serves EV Wallbox demand when `ev_connected is True`.
+- [ASSUMPTION] During `bus_backpressure_active == True`, `clear_faults()` sets an internal latch-release flag so backpressure stays `True` until the next clean bus communication after `clear_faults()`; prior to `clear_faults()`, clean bus reads/writes keep `bus_backpressure_active == True` while still permitting protective downward load shedding (`<= 11000.0 W`).
+- [ASSUMPTION] In `BusHAL`, control-bus voltage is carried as integer millivolts (`control_bus_voltage_mv: int`), battery capacity as integer milliwatt-hours (`capacity_mwh: int`), and battery SoC as integer thousandths of a percent (`soc_millipct: int`, `0..100000`) to preserve strict integer register typing alongside `mW` and `mA`.
+- [ASSUMPTION] `SEHGGateway.step()` returns a `dict[str, Any]` containing all 6 `get_status()` keys plus `"now_ms"`, and `PhysicsFaultSimulator` initializes `battery_soc_pct = 50.0` with `emergency_backup_coil_energized = True` (NC relay physically open, normal grid-connected mode).
+=== END_ASSUMPTIONS ===

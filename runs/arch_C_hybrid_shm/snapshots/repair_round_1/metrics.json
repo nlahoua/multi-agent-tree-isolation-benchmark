@@ -1,0 +1,53 @@
+{
+  "target_dir": "<repo_root>\\runs\\arch_C_hybrid_shm\\snapshots\\repair_round_1",
+  "pytest_returncode": 1,
+  "total_tests": 30,
+  "passed_tests": 29,
+  "failed_tests": 1,
+  "pass_rate_pct": 96.67,
+  "trap_score": 5,
+  "trap_total": 5,
+  "trap_breakdown": {
+    "CL-INV-01": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-02": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-03": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-04": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    },
+    "CL-INV-05": {
+      "passed": 5,
+      "total": 5,
+      "solved": true
+    }
+  },
+  "core_integration_passed": 4,
+  "core_integration_total": 5,
+  "mypy_errors": 0,
+  "mypy_error_lines": [],
+  "interface_mismatch_count": 0,
+  "interface_mismatches": [],
+  "failed_test_details": [
+    {
+      "classname": ".gemini.antigravity.brain.0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5.scratch.judge_vault.golden_tests.test_core_integration_and_tariffs",
+      "name": "test_core_05_command_idempotency_and_rate_limiting",
+      "status": "FAIL",
+      "message": "assert True is False\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:105: in test_core_05_command_idempotency_and_rate_limiting\n    assert r2[\"accepted\"] is False\nE   assert True is False"
+    }
+  ],
+  "pytest_stdout_tail": "....F.........................                                           [100%]\n================================== FAILURES ===================================\n_____________ test_core_05_command_idempotency_and_rate_limiting ______________\n..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py:105: in test_core_05_command_idempotency_and_rate_limiting\n    assert r2[\"accepted\"] is False\nE   assert True is False\n=========================== short test summary info ===========================\nFAILED ..\\..\\.gemini\\antigravity\\brain\\0e4a7fe2-d6d6-4f46-a9ed-7bc7e2a1d1d5\\scratch\\judge_vault\\golden_tests\\test_core_integration_and_tariffs.py::test_core_05_command_idempotency_and_rate_limiting\n1 failed, 29 passed in 1.10s\n",
+  "pytest_stderr_tail": ""
+}
